@@ -1,0 +1,117 @@
+{
+  "name": "PM Internship Recommender",
+  "short_name": "PM Internship",
+  "description": "Find the perfect internship match for your skills and interests",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4285f4",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/static/images/icon-72x72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/images/icon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/images/icon-128x128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/images/icon-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/images/icon-152x152.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/images/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/images/icon-384x384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/images/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/static/images/screenshot1.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Homescreen of PM Internship Recommender"
+    },
+    {
+      "src": "/static/images/screenshot2.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Internship recommendations"
+    },
+    {
+      "src": "/static/images/screenshot-mobile1.png",
+      "sizes": "750x1334",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Mobile homescreen of PM Internship Recommender"
+    },
+    {
+      "src": "/static/images/screenshot-mobile2.png",
+      "sizes": "750x1334",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Mobile internship recommendations"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "View Recommendations",
+      "short_name": "Recommendations",
+      "description": "View your personalized internship recommendations",
+      "url": "/internships/recommendations",
+      "icons": [{ "src": "/static/images/recommendations-icon.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "My Applications",
+      "short_name": "Applications",
+      "description": "Track your internship applications",
+      "url": "/applications",
+      "icons": [{ "src": "/static/images/applications-icon.png", "sizes": "192x192" }]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false,
+  "categories": ["education", "productivity", "career"],
+  "lang": "en",
+  "dir": "ltr",
+  "iarc_rating_id": "",
+  "scope": "/",
+  "serviceworker": {
+    "src": "/static/js/service-worker.js",
+    "scope": "/"
+  }
+}

@@ -1,0 +1,363 @@
+{% extends 'base.html' %}
+
+{% block title %}Browse Internships - PM Internship Recommender{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Page Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold mb-0">Browse Internships</h2>
+            <p class="text-muted">Explore available internship opportunities</p>
+        </div>
+    </div>
+    
+    <!-- Search and Filters -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <form id="searchForm">
+                        <div class="row g-3">
+                            <!-- Search Input -->
+                            <div class="col-lg-4">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white border-end-0">
+                                        <i class="fas fa-search text-muted"></i>
+                                    </span>
+                                    <input type="text" class="form-control border-start-0" id="searchQuery" placeholder="Search internships...">
+                                </div>
+                            </div>
+                            
+                            <!-- Location Filter -->
+                            <div class="col-lg-3">
+                                <select class="form-select" id="locationFilter">
+                                    <option value="">All Locations</option>
+                                    <option value="Remote">Remote</option>
+                                    <option value="Delhi">Delhi, NCR</option>
+                                    <option value="Mumbai">Mumbai, Maharashtra</option>
+                                    <option value="Bangalore">Bangalore, Karnataka</option>
+                                    <option value="Hyderabad">Hyderabad, Telangana</option>
+                                    <option value="Chennai">Chennai, Tamil Nadu</option>
+                                    <option value="Kolkata">Kolkata, West Bengal</option>
+                                    <option value="Pune">Pune, Maharashtra</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Sector Filter -->
+                            <div class="col-lg-3">
+                                <select class="form-select" id="sectorFilter">
+                                    <option value="">All Sectors</option>
+                                    <option value="Information Technology">Information Technology</option>
+                                    <option value="Data Science">Data Science</option>
+                                    <option value="Marketing">Marketing</option>
+                                    <option value="Finance">Finance</option>
+                                    <option value="Design">Design</option>
+                                    <option value="Content">Content</option>
+                                    <option value="Human Resources">Human Resources</option>
+                                    <option value="Operations">Operations</option>
+                                    <option value="Engineering">Engineering</option>
+                                    <option value="Research">Research</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Search Button -->
+                            <div class="col-lg-2">
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="fas fa-filter me-2"></i> Filter
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Advanced Filters -->
+                        <div class="collapse mt-3" id="advancedFilters">
+                            <div class="row g-3">
+                                <!-- Duration Filter -->
+                                <div class="col-md-4">
+                                    <label class="form-label">Duration</label>
+                                    <select class="form-select" id="durationFilter">
+                                        <option value="">Any Duration</option>
+                                        <option value="1-3">1-3 months</option>
+                                        <option value="3-6">3-6 months</option>
+                                        <option value="6+">6+ months</option>
+                                    </select>
+                                </div>
+                                
+                                <!-- Stipend Filter -->
+                                <div class="col-md-4">
+                                    <label class="form-label">Stipend Range</label>
+                                    <select class="form-select" id="stipendFilter">
+                                        <option value="">Any Stipend</option>
+                                        <option value="0-5000">₹0 - ₹5,000</option>
+                                        <option value="5000-10000">₹5,000 - ₹10,000</option>
+                                        <option value="10000-15000">₹10,000 - ₹15,000</option>
+                                        <option value="15000-20000">₹15,000 - ₹20,000</option>
+                                        <option value="20000+">₹20,000+</option>
+                                    </select>
+                                </div>
+                                
+                                <!-- Posted Date Filter -->
+                                <div class="col-md-4">
+                                    <label class="form-label">Posted Date</label>
+                                    <select class="form-select" id="postedDateFilter">
+                                        <option value="">Any Time</option>
+                                        <option value="today">Today</option>
+                                        <option value="week">This Week</option>
+                                        <option value="month">This Month</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Advanced Filters Toggle -->
+                        <div class="text-center mt-3">
+                            <button class="btn btn-link text-decoration-none" type="button" data-bs-toggle="collapse" data-bs-target="#advancedFilters" aria-expanded="false" aria-controls="advancedFilters">
+                                <span class="advanced-filters-toggle">
+                                    <span class="show-text"><i class="fas fa-sliders-h me-1"></i> Show Advanced Filters</span>
+                                    <span class="hide-text d-none"><i class="fas fa-times me-1"></i> Hide Advanced Filters</span>
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Internship Listings -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <span class="fw-bold" id="resultCount">{{ internships|length }}</span> internships found
+                </div>
+                <div>
+                    <select class="form-select form-select-sm" id="sortOrder">
+                        <option value="newest">Newest First</option>
+                        <option value="deadline">Deadline (Soonest)</option>
+                        <option value="stipend-high">Stipend (High to Low)</option>
+                        <option value="stipend-low">Stipend (Low to High)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="internshipsList">
+                {% if internships %}
+                    {% for internship in internships %}
+                        <div class="card border-0 shadow-sm mb-3 internship-card">
+                            <div class="card-body p-4">
+                                <div class="row">
+                                    <!-- Internship Details -->
+                                    <div class="col-lg-9">
+                                        <h5 class="fw-bold mb-1">{{ internship.title }}</h5>
+                                        <p class="text-muted mb-2">{{ internship.company }}</p>
+                                        
+                                        <div class="d-flex flex-wrap gap-2 mb-3">
+                                            <span class="badge bg-light text-dark">
+                                                <i class="fas fa-map-marker-alt me-1"></i> {{ internship.location }}
+                                            </span>
+                                            <span class="badge bg-light text-dark">
+                                                <i class="fas fa-money-bill-wave me-1"></i> {{ internship.stipend }}
+                                            </span>
+                                            <span class="badge bg-light text-dark">
+                                                <i class="fas fa-calendar-alt me-1"></i> {{ internship.duration }}
+                                            </span>
+                                            <span class="badge bg-light text-dark">
+                                                <i class="fas fa-graduation-cap me-1"></i> {{ internship.sector }}
+                                            </span>
+                                        </div>
+                                        
+                                        <p class="mb-3 internship-description">{{ internship.description[:150] }}{% if internship.description|length > 150 %}...{% endif %}</p>
+                                        
+                                        <div class="d-flex flex-wrap gap-1 mb-3">
+                                            {% set skills = internship.skills_required.split(',') %}
+                                            {% for skill in skills[:5] %}
+                                                {% if skill.strip() %}
+                                                    <span class="badge bg-primary-light text-primary">{{ skill.strip() }}</span>
+                                                {% endif %}
+                                            {% endfor %}
+                                            {% if skills|length > 5 %}
+                                                <span class="badge bg-primary-light text-primary">+{{ skills|length - 5 }} more</span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Action Buttons -->
+                                    <div class="col-lg-3 d-flex flex-column justify-content-between align-items-end">
+                                        <div class="deadline-badge">
+                                            <span class="badge {% if 'expired' in internship.deadline|lower %}bg-danger{% elif 'day' in internship.deadline|lower %}bg-warning{% else %}bg-success{% endif %}">
+                                                <i class="fas fa-clock me-1"></i> 
+                                                {% if 'deadline' in internship %}
+                                                    Deadline: {{ internship.deadline }}
+                                                {% else %}
+                                                    Apply Soon
+                                                {% endif %}
+                                            </span>
+                                        </div>
+                                        
+                                        <div class="mt-3 d-flex flex-column gap-2 w-100">
+                                            <a href="{{ url_for('internship_detail', internship_id=internship.id) }}" class="btn btn-outline-primary w-100">View Details</a>
+                                            <a href="{{ url_for('apply_internship', internship_id=internship.id) }}" class="btn btn-primary w-100">Apply Now</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                    
+                    <!-- Pagination -->
+                    <nav aria-label="Internship pagination" class="mt-4">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Previous</a>
+                            </li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                {% else %}
+                    <div class="text-center py-5">
+                        <img src="{{ url_for('static', filename='images/no-results.png') }}" alt="No Results" class="img-fluid mb-3" style="max-height: 200px;">
+                        <h4 class="fw-bold">No internships found</h4>
+                        <p class="text-muted">Try adjusting your filters or search terms</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .bg-primary-light {
+        background-color: rgba(66, 133, 244, 0.1);
+    }
+    
+    .internship-card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .internship-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+    }
+    
+    .internship-description {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    
+    .hide-text {
+        display: none;
+    }
+    
+    [aria-expanded="true"] .show-text {
+        display: none;
+    }
+    
+    [aria-expanded="true"] .hide-text {
+        display: inline;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Search form handling
+        const searchForm = document.getElementById('searchForm');
+        const searchQuery = document.getElementById('searchQuery');
+        const locationFilter = document.getElementById('locationFilter');
+        const sectorFilter = document.getElementById('sectorFilter');
+        const durationFilter = document.getElementById('durationFilter');
+        const stipendFilter = document.getElementById('stipendFilter');
+        const postedDateFilter = document.getElementById('postedDateFilter');
+        const sortOrder = document.getElementById('sortOrder');
+        const resultCount = document.getElementById('resultCount');
+        const internshipsList = document.getElementById('internshipsList');
+        
+        searchForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            filterInternships();
+        });
+        
+        sortOrder.addEventListener('change', function() {
+            filterInternships();
+        });
+        
+        function filterInternships() {
+            // In a real app, this would make an AJAX request to the server
+            // For this prototype, we'll just simulate filtering
+            
+            const query = searchQuery.value.toLowerCase();
+            const location = locationFilter.value.toLowerCase();
+            const sector = sectorFilter.value.toLowerCase();
+            const duration = durationFilter.value;
+            const stipend = stipendFilter.value;
+            const postedDate = postedDateFilter.value;
+            const sort = sortOrder.value;
+            
+            // Get all internship cards
+            const internshipCards = document.querySelectorAll('.internship-card');
+            let visibleCount = 0;
+            
+            internshipCards.forEach(card => {
+                const title = card.querySelector('h5').textContent.toLowerCase();
+                const company = card.querySelector('p').textContent.toLowerCase();
+                const cardLocation = card.querySelector('.badge:nth-of-type(1)').textContent.toLowerCase();
+                const cardSector = card.querySelector('.badge:nth-of-type(4)').textContent.toLowerCase();
+                const description = card.querySelector('.internship-description').textContent.toLowerCase();
+                
+                // Check if the card matches all filters
+                const matchesQuery = query === '' || 
+                    title.includes(query) || 
+                    company.includes(query) || 
+                    description.includes(query);
+                
+                const matchesLocation = location === '' || cardLocation.includes(location);
+                const matchesSector = sector === '' || cardSector.includes(sector);
+                
+                // For simplicity, we're not implementing all filters in this prototype
+                // In a real app, you would check all filters
+                
+                if (matchesQuery && matchesLocation && matchesSector) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // Update result count
+            resultCount.textContent = visibleCount;
+            
+            // Show no results message if needed
+            if (visibleCount === 0) {
+                if (!document.querySelector('.no-results-message')) {
+                    const noResults = document.createElement('div');
+                    noResults.className = 'text-center py-5 no-results-message';
+                    noResults.innerHTML = `
+                        <img src="${window.location.origin}/static/images/no-results.png" alt="No Results" class="img-fluid mb-3" style="max-height: 200px;">
+                        <h4 class="fw-bold">No internships found</h4>
+                        <p class="text-muted">Try adjusting your filters or search terms</p>
+                    `;
+                    internshipsList.appendChild(noResults);
+                }
+            } else {
+                const noResults = document.querySelector('.no-results-message');
+                if (noResults) {
+                    noResults.remove();
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

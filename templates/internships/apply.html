@@ -1,0 +1,459 @@
+{% extends 'base.html' %}
+
+{% block title %}Apply for {{ internship.title }} - PM Internship Recommender{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('internships') }}">Internships</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('internship_detail', internship_id=internship.id) }}">{{ internship.title }}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Apply</li>
+        </ol>
+    </nav>
+    
+    <div class="row">
+        <!-- Main Content -->
+        <div class="col-lg-8 mb-4 mb-lg-0">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white p-4 border-0">
+                    <h3 class="fw-bold mb-1">Apply for {{ internship.title }}</h3>
+                    <p class="text-muted mb-0">{{ internship.company }}</p>
+                </div>
+                
+                <div class="card-body p-4">
+                    <form method="POST" action="{{ url_for('apply_internship', internship_id=internship.id) }}" enctype="multipart/form-data">
+                        <!-- Personal Information -->
+                        <div class="mb-4">
+                            <h5 class="fw-bold mb-3">Personal Information</h5>
+                            
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="fullName" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="fullName" name="full_name" value="{{ user.username }}" required>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="email" name="email" value="{{ user.email }}" required>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" placeholder="Enter your phone number" required>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="location" class="form-label">Current Location</label>
+                                    <input type="text" class="form-control" id="location" name="location" value="{{ user.location }}" placeholder="Enter your current location" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Education -->
+                        <div class="mb-4">
+                            <h5 class="fw-bold mb-3">Education</h5>
+                            
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="education" class="form-label">Highest Education</label>
+                                    <select class="form-select" id="education" name="education" required>
+                                        <option value="" {% if not user.education %}selected{% endif %}>Select your highest education</option>
+                                        <option value="High School" {% if user.education == 'High School' %}selected{% endif %}>High School</option>
+                                        <option value="Diploma" {% if user.education == 'Diploma' %}selected{% endif %}>Diploma</option>
+                                        <option value="Bachelor's - B.Tech/B.E. (Engineering)" {% if user.education == 'Bachelor\'s - B.Tech/B.E. (Engineering)' %}selected{% endif %}>Bachelor's - B.Tech/B.E. (Engineering)</option>
+                                        <option value="Bachelor's - B.Sc (Science)" {% if user.education == 'Bachelor\'s - B.Sc (Science)' %}selected{% endif %}>Bachelor's - B.Sc (Science)</option>
+                                        <option value="Bachelor's - BBA/BMS (Business)" {% if user.education == 'Bachelor\'s - BBA/BMS (Business)' %}selected{% endif %}>Bachelor's - BBA/BMS (Business)</option>
+                                        <option value="Bachelor's - B.Com (Commerce)" {% if user.education == 'Bachelor\'s - B.Com (Commerce)' %}selected{% endif %}>Bachelor's - B.Com (Commerce)</option>
+                                        <option value="Bachelor's - BA (Arts)" {% if user.education == 'Bachelor\'s - BA (Arts)' %}selected{% endif %}>Bachelor's - BA (Arts)</option>
+                                        <option value="Master's - M.Tech/M.E. (Engineering)" {% if user.education == 'Master\'s - M.Tech/M.E. (Engineering)' %}selected{% endif %}>Master's - M.Tech/M.E. (Engineering)</option>
+                                        <option value="Master's - M.Sc (Science)" {% if user.education == 'Master\'s - M.Sc (Science)' %}selected{% endif %}>Master's - M.Sc (Science)</option>
+                                        <option value="Master's - MBA (Business)" {% if user.education == 'Master\'s - MBA (Business)' %}selected{% endif %}>Master's - MBA (Business)</option>
+                                        <option value="Master's - M.Com (Commerce)" {% if user.education == 'Master\'s - M.Com (Commerce)' %}selected{% endif %}>Master's - M.Com (Commerce)</option>
+                                        <option value="Master's - MA (Arts)" {% if user.education == 'Master\'s - MA (Arts)' %}selected{% endif %}>Master's - MA (Arts)</option>
+                                        <option value="Ph.D." {% if user.education == 'Ph.D.' %}selected{% endif %}>Ph.D.</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="institution" class="form-label">Institution/University</label>
+                                    <input type="text" class="form-control" id="institution" name="institution" placeholder="Enter your institution name" required>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="field_of_study" class="form-label">Field of Study</label>
+                                    <input type="text" class="form-control" id="field_of_study" name="field_of_study" placeholder="E.g., Computer Science, Marketing" required>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="graduation_year" class="form-label">Graduation Year</label>
+                                    <select class="form-select" id="graduation_year" name="graduation_year" required>
+                                        <option value="" selected>Select year</option>
+                                        <option value="2026">2026</option>
+                                        <option value="2025">2025</option>
+                                        <option value="2024">2024</option>
+                                        <option value="2023">2023</option>
+                                        <option value="2022">2022</option>
+                                        <option value="2021">2021</option>
+                                        <option value="2020">2020</option>
+                                        <option value="2019">2019</option>
+                                        <option value="2018">2018</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Skills -->
+                        <div class="mb-4">
+                            <h5 class="fw-bold mb-3">Skills</h5>
+                            
+                            <div class="mb-3">
+                                <label for="skills" class="form-label">Your Skills</label>
+                                <textarea class="form-control" id="skills" name="skills" rows="3" placeholder="Enter your skills separated by commas" required>{{ user.skills }}</textarea>
+                                <div class="form-text">List skills relevant to this internship. Include both technical and soft skills.</div>
+                            </div>
+                            
+                            <!-- Suggested Skills -->
+                            <div class="mb-3">
+                                <label class="form-label">Suggested Skills for this Internship</label>
+                                <div class="d-flex flex-wrap gap-2">
+                                    {% set required_skills = internship.skills_required.split(',') %}
+                                    {% for skill in required_skills %}
+                                        {% if skill.strip() %}
+                                            <span class="badge bg-light text-dark border skill-badge" data-skill="{{ skill.strip() }}">{{ skill.strip() }}</span>
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Resume -->
+                        <div class="mb-4">
+                            <h5 class="fw-bold mb-3">Resume</h5>
+                            
+                            <div class="mb-3">
+                                <label for="resume" class="form-label">Upload Resume</label>
+                                <input class="form-control" type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required>
+                                <div class="form-text">Accepted formats: PDF, DOC, DOCX. Max size: 5MB</div>
+                            </div>
+                            
+                            {% if user.resume_path %}
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="checkbox" id="useExistingResume" name="use_existing_resume" checked>
+                                    <label class="form-check-label" for="useExistingResume">
+                                        Use my existing resume
+                                    </label>
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Cover Letter -->
+                        <div class="mb-4">
+                            <h5 class="fw-bold mb-3">Cover Letter</h5>
+                            
+                            <div class="mb-3">
+                                <label for="cover_letter" class="form-label">Why are you interested in this internship?</label>
+                                <textarea class="form-control" id="cover_letter" name="cover_letter" rows="5" placeholder="Explain why you're interested in this internship and why you would be a good fit" required></textarea>
+                                <div class="form-text">Write a brief cover letter explaining your interest and qualifications for this internship.</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Additional Questions -->
+                        <div class="mb-4">
+                            <h5 class="fw-bold mb-3">Additional Questions</h5>
+                            
+                            <div class="mb-3">
+                                <label for="availability" class="form-label">When can you start?</label>
+                                <input type="date" class="form-control" id="availability" name="availability" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="work_arrangement" class="form-label">Preferred Work Arrangement</label>
+                                <select class="form-select" id="work_arrangement" name="work_arrangement" required>
+                                    <option value="" selected>Select option</option>
+                                    <option value="Remote">Remote</option>
+                                    <option value="On-site">On-site</option>
+                                    <option value="Hybrid">Hybrid</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="hear_about" class="form-label">How did you hear about this internship?</label>
+                                <select class="form-select" id="hear_about" name="hear_about" required>
+                                    <option value="" selected>Select option</option>
+                                    <option value="PM Internship Portal">PM Internship Portal</option>
+                                    <option value="College/University">College/University</option>
+                                    <option value="Social Media">Social Media</option>
+                                    <option value="Friend/Referral">Friend/Referral</option>
+                                    <option value="Job Board">Job Board</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Terms and Conditions -->
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="termsCheck" name="terms_check" required>
+                                <label class="form-check-label" for="termsCheck">
+                                    I certify that all information provided is true and complete to the best of my knowledge
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Submit Application</button>
+                            <a href="{{ url_for('internship_detail', internship_id=internship.id) }}" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Internship Summary -->
+            <div class="card border-0 shadow-sm mb-4 sticky-top" style="top: 20px; z-index: 1;">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">Internship Summary</h5>
+                    
+                    <div class="d-flex mb-3">
+                        <div class="icon-box bg-primary-light rounded-circle me-3">
+                            <i class="fas fa-briefcase text-primary"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">{{ internship.title }}</h6>
+                            <p class="mb-0 text-muted">{{ internship.company }}</p>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="mb-3">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-map-marker-alt text-muted me-2"></i>
+                            <span>{{ internship.location }}</span>
+                        </div>
+                        
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-money-bill-wave text-muted me-2"></i>
+                            <span>{{ internship.stipend }}</span>
+                        </div>
+                        
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-calendar-alt text-muted me-2"></i>
+                            <span>{{ internship.duration }}</span>
+                        </div>
+                        
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-clock text-muted me-2"></i>
+                            <span>Deadline: {{ internship.deadline }}</span>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="mb-3">
+                        <h6 class="fw-bold mb-2">Required Skills:</h6>
+                        <div class="d-flex flex-wrap gap-1">
+                            {% set skills = internship.skills_required.split(',') %}
+                            {% for skill in skills %}
+                                {% if skill.strip() %}
+                                    <span class="badge bg-primary-light text-primary">{{ skill.strip() }}</span>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div>
+                        <h6 class="fw-bold mb-2">Education Required:</h6>
+                        <p class="mb-0">{{ internship.education_required }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Application Tips -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">Application Tips</h5>
+                    
+                    <div class="d-flex mb-3">
+                        <div class="icon-box bg-primary-light rounded-circle me-3">
+                            <i class="fas fa-file-alt text-primary"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Tailor Your Resume</h6>
+                            <p class="mb-0 small">Highlight skills and experiences relevant to this internship.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex mb-3">
+                        <div class="icon-box bg-primary-light rounded-circle me-3">
+                            <i class="fas fa-pen text-primary"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Personalize Your Cover Letter</h6>
+                            <p class="mb-0 small">Explain why you're interested in this specific internship and company.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex mb-3">
+                        <div class="icon-box bg-primary-light rounded-circle me-3">
+                            <i class="fas fa-search text-primary"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Research the Company</h6>
+                            <p class="mb-0 small">Show your knowledge about the company in your application.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex">
+                        <div class="icon-box bg-primary-light rounded-circle me-3">
+                            <i class="fas fa-check-circle text-primary"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Proofread</h6>
+                            <p class="mb-0 small">Check for spelling and grammar errors before submitting.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .icon-box {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .bg-primary-light {
+        background-color: rgba(66, 133, 244, 0.1);
+    }
+    
+    .skill-badge {
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    
+    .skill-badge:hover {
+        background-color: #e9ecef !important;
+    }
+    
+    .skill-badge.selected {
+        background-color: #4285f4 !important;
+        color: white !important;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Skill badges click handler
+        const skillBadges = document.querySelectorAll('.skill-badge');
+        const skillsInput = document.getElementById('skills');
+        
+        skillBadges.forEach(badge => {
+            badge.addEventListener('click', function() {
+                const skill = this.getAttribute('data-skill');
+                let currentSkills = skillsInput.value ? skillsInput.value.split(',').map(s => s.trim()) : [];
+                
+                if (currentSkills.includes(skill)) {
+                    // Remove skill
+                    currentSkills = currentSkills.filter(s => s !== skill);
+                    this.classList.remove('selected');
+                } else {
+                    // Add skill
+                    currentSkills.push(skill);
+                    this.classList.add('selected');
+                }
+                
+                skillsInput.value = currentSkills.join(', ');
+            });
+            
+            // Pre-select badges based on current skills
+            if (skillsInput.value && skillsInput.value.includes(badge.getAttribute('data-skill'))) {
+                badge.classList.add('selected');
+            }
+        });
+        
+        // Resume upload handling
+        const resumeInput = document.getElementById('resume');
+        const useExistingResume = document.getElementById('useExistingResume');
+        
+        if (useExistingResume) {
+            useExistingResume.addEventListener('change', function() {
+                if (this.checked) {
+                    resumeInput.disabled = true;
+                    resumeInput.required = false;
+                } else {
+                    resumeInput.disabled = false;
+                    resumeInput.required = true;
+                }
+            });
+            
+            // Initial state
+            if (useExistingResume.checked) {
+                resumeInput.disabled = true;
+                resumeInput.required = false;
+            }
+        }
+        
+        // Form validation
+        const applicationForm = document.querySelector('form');
+        
+        applicationForm.addEventListener('submit', function(e) {
+            const coverLetter = document.getElementById('cover_letter').value;
+            
+            if (coverLetter.length < 50) {
+                e.preventDefault();
+                alert('Please write a more detailed cover letter (at least 50 characters).');
+                return;
+            }
+            
+            const termsCheck = document.getElementById('termsCheck');
+            if (!termsCheck.checked) {
+                e.preventDefault();
+                alert('Please agree to the terms and conditions.');
+                return;
+            }
+            
+            // Resume validation
+            if (!useExistingResume || !useExistingResume.checked) {
+                const resume = resumeInput.files[0];
+                
+                if (!resume) {
+                    e.preventDefault();
+                    alert('Please upload your resume.');
+                    return;
+                }
+                
+                const maxSize = 5 * 1024 * 1024; // 5MB
+                if (resume.size > maxSize) {
+                    e.preventDefault();
+                    alert('Resume file size exceeds 5MB limit.');
+                    return;
+                }
+                
+                const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+                if (!allowedTypes.includes(resume.type)) {
+                    e.preventDefault();
+                    alert('Please upload a PDF or Word document.');
+                    return;
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

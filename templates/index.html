@@ -1,0 +1,378 @@
+{% extends 'base.html' %}
+
+{% block title %}PM Internship Recommender - Find Your Perfect Internship Match{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section bg-primary text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <h1 class="display-4 fw-bold mb-4">Find Your Perfect Internship Match</h1>
+                <p class="lead mb-4">The PM Internship Recommender helps you discover internship opportunities that match your skills, interests, and career goals.</p>
+                <div class="d-flex flex-wrap gap-3">
+                    {% if session.get('user_id') %}
+                        <a href="{{ url_for('recommendations') }}" class="btn btn-light btn-lg px-4 me-md-2">Get Recommendations</a>
+                        <a href="{{ url_for('internships') }}" class="btn btn-outline-light btn-lg px-4">Browse Internships</a>
+                    {% else %}
+                        <a href="{{ url_for('register') }}" class="btn btn-light btn-lg px-4 me-md-2">Get Started</a>
+                        <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg px-4">Login</a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="{{ url_for('static', filename='images/hero-image.png') }}" alt="Internship Recommendation" class="img-fluid rounded shadow-lg">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">How It Works</h2>
+            <p class="text-muted">Our intelligent recommendation system matches you with the perfect internships</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon bg-primary bg-gradient text-white mb-3">
+                            <i class="fas fa-user-edit fa-2x"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Create Your Profile</h5>
+                        <p class="card-text text-muted">Fill in your education, skills, interests, and location preferences to help us understand your background.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon bg-primary bg-gradient text-white mb-3">
+                            <i class="fas fa-magic fa-2x"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Get Personalized Recommendations</h5>
+                        <p class="card-text text-muted">Our AI-powered system analyzes your profile to suggest internships that best match your skills and interests.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon bg-primary bg-gradient text-white mb-3">
+                            <i class="fas fa-paper-plane fa-2x"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Apply with Ease</h5>
+                        <p class="card-text text-muted">Apply directly through our platform and track your application status in real-time.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Benefits Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <img src="{{ url_for('static', filename='images/benefits-image.png') }}" alt="Benefits" class="img-fluid rounded shadow">
+            </div>
+            <div class="col-lg-6">
+                <h2 class="fw-bold mb-4">Why Use PM Internship Recommender?</h2>
+                
+                <div class="d-flex mb-4">
+                    <div class="feature-icon-small bg-primary bg-gradient text-white me-3">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold">Personalized Recommendations</h5>
+                        <p class="text-muted">Get internship suggestions tailored specifically to your skills, interests, and career goals.</p>
+                    </div>
+                </div>
+                
+                <div class="d-flex mb-4">
+                    <div class="feature-icon-small bg-primary bg-gradient text-white me-3">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold">Mobile-Friendly Design</h5>
+                        <p class="text-muted">Access the platform from any device with our responsive design and offline capabilities.</p>
+                    </div>
+                </div>
+                
+                <div class="d-flex mb-4">
+                    <div class="feature-icon-small bg-primary bg-gradient text-white me-3">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold">Multi-Language Support</h5>
+                        <p class="text-muted">Use the platform in English or Hindi, with more languages coming soon.</p>
+                    </div>
+                </div>
+                
+                <div class="d-flex">
+                    <div class="feature-icon-small bg-primary bg-gradient text-white me-3">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold">Application Tracking</h5>
+                        <p class="text-muted">Keep track of all your internship applications in one place with real-time status updates.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Success Stories</h2>
+            <p class="text-muted">Hear from students who found their ideal internships through our platform</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="{{ url_for('static', filename='images/testimonial-1.jpg') }}" alt="Testimonial" class="rounded-circle me-3" width="60" height="60">
+                            <div>
+                                <h5 class="card-title mb-0 fw-bold">Priya Sharma</h5>
+                                <p class="text-muted mb-0">Data Science Intern</p>
+                            </div>
+                        </div>
+                        <p class="card-text">"The PM Internship Recommender helped me find a data science internship that perfectly matched my skills. The personalized recommendations made my search so much easier!"</p>
+                        <div class="text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="{{ url_for('static', filename='images/testimonial-2.jpg') }}" alt="Testimonial" class="rounded-circle me-3" width="60" height="60">
+                            <div>
+                                <h5 class="card-title mb-0 fw-bold">Rahul Patel</h5>
+                                <p class="text-muted mb-0">Marketing Intern</p>
+                            </div>
+                        </div>
+                        <p class="card-text">"As a first-generation college student, I had no idea how to find internships. This platform made it simple with its user-friendly interface and great recommendations."</p>
+                        <div class="text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="{{ url_for('static', filename='images/testimonial-3.jpg') }}" alt="Testimonial" class="rounded-circle me-3" width="60" height="60">
+                            <div>
+                                <h5 class="card-title mb-0 fw-bold">Ananya Gupta</h5>
+                                <p class="text-muted mb-0">Software Development Intern</p>
+                            </div>
+                        </div>
+                        <p class="card-text">"I'm from a small town with limited opportunities. This platform connected me with a remote software development internship that I wouldn't have found otherwise!"</p>
+                        <div class="text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-4 mb-4 mb-md-0">
+                <div class="stat-card bg-white rounded shadow-sm p-4">
+                    <h2 class="display-4 fw-bold text-primary">5000+</h2>
+                    <p class="text-muted mb-0">Internship Opportunities</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4 mb-md-0">
+                <div class="stat-card bg-white rounded shadow-sm p-4">
+                    <h2 class="display-4 fw-bold text-primary">10000+</h2>
+                    <p class="text-muted mb-0">Registered Students</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="stat-card bg-white rounded shadow-sm p-4">
+                    <h2 class="display-4 fw-bold text-primary">85%</h2>
+                    <p class="text-muted mb-0">Successful Placements</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 bg-primary text-white">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-4">Ready to Find Your Perfect Internship?</h2>
+        <p class="lead mb-4">Join thousands of students who have found their ideal internships through our platform.</p>
+        {% if session.get('user_id') %}
+            <a href="{{ url_for('recommendations') }}" class="btn btn-light btn-lg px-5">Get Recommendations Now</a>
+        {% else %}
+            <a href="{{ url_for('register') }}" class="btn btn-light btn-lg px-5">Sign Up Now</a>
+        {% endif %}
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Frequently Asked Questions</h2>
+            <p class="text-muted">Find answers to common questions about the PM Internship Scheme</p>
+        </div>
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item border mb-3 rounded shadow-sm">
+                        <h2 class="accordion-header" id="headingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                Who can apply for internships through this platform?
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                The PM Internship Scheme is open to all Indian youth, including students from rural areas, tribal districts, urban slums, and remote colleges. Whether you're a current student or a recent graduate, you can find internship opportunities through our platform.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item border mb-3 rounded shadow-sm">
+                        <h2 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                How does the recommendation system work?
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Our recommendation system analyzes your profile information, including your education, skills, interests, and location preferences. It then matches these attributes with available internships to suggest the most relevant opportunities for you. The system prioritizes internships where your skills and interests align with the requirements.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item border mb-3 rounded shadow-sm">
+                        <h2 class="accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                Are the internships paid?
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Most internships offered through the PM Internship Scheme provide stipends to interns. The stipend amount varies depending on the organization, location, and nature of the internship. Each internship listing includes information about the stipend offered.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item border mb-3 rounded shadow-sm">
+                        <h2 class="accordion-header" id="headingFour">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                Can I apply for multiple internships?
+                            </button>
+                        </h2>
+                        <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Yes, you can apply for multiple internships through our platform. We recommend applying to internships that best match your skills and interests to increase your chances of selection. You can track all your applications through your dashboard.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item border rounded shadow-sm">
+                        <h2 class="accordion-header" id="headingFive">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                How can I improve my chances of getting selected?
+                            </button>
+                        </h2>
+                        <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                To improve your chances of selection, make sure your profile is complete with accurate information about your education, skills, and interests. Write a compelling cover letter for each application that highlights your relevant skills and enthusiasm for the role. Additionally, keep your resume updated and tailored to the internships you're applying for.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #4285f4 0%, #34a853 100%);
+        padding: 80px 0;
+    }
+    
+    .feature-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+    }
+    
+    .feature-icon-small {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+    }
+    
+    .stat-card {
+        transition: transform 0.3s ease;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .hero-section {
+            padding: 50px 0;
+        }
+        
+        .display-4 {
+            font-size: 2.5rem;
+        }
+    }
+</style>
+{% endblock %}
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

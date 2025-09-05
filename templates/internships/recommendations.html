@@ -1,0 +1,323 @@
+{% extends 'base.html' %}
+
+{% block title %}Recommended Internships - PM Internship Recommender{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Page Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 bg-primary text-white shadow-sm">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h2 class="fw-bold mb-2">Personalized Recommendations</h2>
+                            <p class="mb-0">Internships tailored to your skills, interests, and preferences</p>
+                        </div>
+                        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                            <a href="{{ url_for('profile') }}" class="btn btn-light">Update Profile</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recommendation Explanation -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-start">
+                        <div class="icon-box bg-primary-light rounded-circle me-3">
+                            <i class="fas fa-lightbulb text-primary"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-2">How Recommendations Work</h5>
+                            <p class="text-muted mb-0">Our recommendation engine analyzes your profile information to find internships that best match your skills, interests, and location preferences. The more complete your profile, the better recommendations you'll receive.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recommendations -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h4 class="fw-bold mb-3">Top Recommendations for You</h4>
+            
+            {% if internships %}
+                <div class="row g-4">
+                    {% for internship, score in internships %}
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100 border-0 shadow-sm recommendation-card">
+                                <div class="card-body p-4">
+                                    <!-- Match Score -->
+                                    <div class="match-score-badge mb-3">
+                                        <div class="d-flex align-items-center">
+                                            <div class="match-score-circle me-2">
+                                                <span>{{ internship.match_score }}%</span>
+                                            </div>
+                                            <span class="match-text">Match</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Internship Details -->
+                                    <h5 class="fw-bold mb-1">{{ internship.title }}</h5>
+                                    <p class="text-muted mb-2">{{ internship.company }}</p>
+                                    
+                                    <div class="d-flex flex-wrap gap-2 mb-3">
+                                        <span class="badge bg-light text-dark">
+                                            <i class="fas fa-map-marker-alt me-1"></i> {{ internship.location }}
+                                        </span>
+                                        <span class="badge bg-light text-dark">
+                                            <i class="fas fa-money-bill-wave me-1"></i> {{ internship.stipend }}
+                                        </span>
+                                        <span class="badge bg-light text-dark">
+                                            <i class="fas fa-calendar-alt me-1"></i> {{ internship.duration }}
+                                        </span>
+                                    </div>
+                                    
+                                    <!-- Match Reason -->
+                                    <div class="match-reason mb-3">
+                                        <p class="small text-success mb-0">
+                                            <i class="fas fa-check-circle me-1"></i> {{ internship.match_reason }}
+                                        </p>
+                                    </div>
+                                    
+                                    <!-- Skills Required -->
+                                    <div class="mb-3">
+                                        <h6 class="fw-bold small mb-2">Skills Required:</h6>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            {% set skills = internship.skills_required.split(',') %}
+                                            {% for skill in skills[:3] %}
+                                                {% if skill.strip() %}
+                                                    <span class="badge bg-primary-light text-primary">{{ skill.strip() }}</span>
+                                                {% endif %}
+                                            {% endfor %}
+                                            {% if skills|length > 3 %}
+                                                <span class="badge bg-primary-light text-primary">+{{ skills|length - 3 }} more</span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Deadline -->
+                                    <div class="mb-3">
+                                        <p class="small mb-0">
+                                            <i class="fas fa-clock text-warning me-1"></i> 
+                                            Deadline: {{ internship.deadline }}
+                                        </p>
+                                    </div>
+                                    
+                                    <!-- Action Buttons -->
+                                    <div class="d-grid gap-2">
+                                        <a href="{{ url_for('internship_detail', internship_id=internship.id) }}" class="btn btn-outline-primary">View Details</a>
+                                        <a href="{{ url_for('apply_internship', internship_id=internship.id) }}" class="btn btn-primary">Apply Now</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <img src="{{ url_for('static', filename='images/complete-profile.png') }}" alt="Complete Profile" class="img-fluid mb-3" style="max-height: 200px;">
+                    <h4 class="fw-bold">Complete your profile to get recommendations</h4>
+                    <p class="text-muted mb-4">We need more information about your skills, interests, and preferences to provide personalized recommendations.</p>
+                    <a href="{{ url_for('profile') }}" class="btn btn-primary">Complete Your Profile</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- More Internships Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="fw-bold mb-0">Explore More Internships</h5>
+                        <a href="{{ url_for('internships') }}" class="btn btn-sm btn-outline-primary">View All</a>
+                    </div>
+                    
+                    <div class="row g-4">
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100 border-0 shadow-sm category-card">
+                                <div class="card-body p-4 text-center">
+                                    <div class="category-icon mb-3">
+                                        <i class="fas fa-laptop-code"></i>
+                                    </div>
+                                    <h5 class="fw-bold mb-2">Technology</h5>
+                                    <p class="text-muted mb-3">Software Development, Data Science, IT</p>
+                                    <a href="{{ url_for('internships') }}" class="btn btn-outline-primary">Explore</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100 border-0 shadow-sm category-card">
+                                <div class="card-body p-4 text-center">
+                                    <div class="category-icon mb-3">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <h5 class="fw-bold mb-2">Business</h5>
+                                    <p class="text-muted mb-3">Marketing, Finance, Operations</p>
+                                    <a href="{{ url_for('internships') }}" class="btn btn-outline-primary">Explore</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100 border-0 shadow-sm category-card">
+                                <div class="card-body p-4 text-center">
+                                    <div class="category-icon mb-3">
+                                        <i class="fas fa-paint-brush"></i>
+                                    </div>
+                                    <h5 class="fw-bold mb-2">Design</h5>
+                                    <p class="text-muted mb-3">UI/UX, Graphic Design, Product Design</p>
+                                    <a href="{{ url_for('internships') }}" class="btn btn-outline-primary">Explore</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Feedback Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">How are these recommendations?</h5>
+                    <p class="text-muted mb-3">Your feedback helps us improve our recommendation engine.</p>
+                    
+                    <div class="d-flex gap-2 mb-3">
+                        <button class="btn btn-outline-success feedback-btn" data-rating="good">
+                            <i class="fas fa-thumbs-up me-2"></i> Good Recommendations
+                        </button>
+                        <button class="btn btn-outline-danger feedback-btn" data-rating="bad">
+                            <i class="fas fa-thumbs-down me-2"></i> Not Relevant
+                        </button>
+                    </div>
+                    
+                    <div class="feedback-form mt-3 d-none">
+                        <textarea class="form-control mb-3" rows="3" placeholder="Tell us how we can improve your recommendations..."></textarea>
+                        <button class="btn btn-primary">Submit Feedback</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .icon-box {
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .bg-primary-light {
+        background-color: rgba(66, 133, 244, 0.1);
+    }
+    
+    .recommendation-card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .recommendation-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+    }
+    
+    .match-score-circle {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 14px;
+        background: linear-gradient(135deg, #4285f4 0%, #34a853 100%);
+        color: white;
+    }
+    
+    .match-text {
+        font-size: 14px;
+        font-weight: 500;
+        color: #4285f4;
+    }
+    
+    .category-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background-color: rgba(66, 133, 244, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        font-size: 24px;
+        color: #4285f4;
+    }
+    
+    .category-card {
+        transition: transform 0.2s ease;
+    }
+    
+    .category-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .feedback-btn.active {
+        background-color: #f8f9fa;
+        border-color: #dee2e6;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Feedback buttons
+        const feedbackBtns = document.querySelectorAll('.feedback-btn');
+        const feedbackForm = document.querySelector('.feedback-form');
+        
+        feedbackBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Toggle active state
+                feedbackBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show feedback form
+                feedbackForm.classList.remove('d-none');
+                
+                // In a real app, you would send the rating to the server
+                const rating = this.getAttribute('data-rating');
+                console.log('User rated recommendations as:', rating);
+            });
+        });
+        
+        // Submit feedback
+        const submitBtn = feedbackForm.querySelector('button');
+        submitBtn.addEventListener('click', function() {
+            const feedback = feedbackForm.querySelector('textarea').value;
+            
+            // In a real app, you would send this feedback to the server
+            console.log('User feedback:', feedback);
+            
+            // Show thank you message
+            feedbackForm.innerHTML = '<div class="alert alert-success mb-0">Thank you for your feedback!</div>';
+        });
+    });
+</script>
+{% endblock %}
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

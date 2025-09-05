@@ -1,0 +1,541 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile - PM Internship Recommender{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-4 mb-4 mb-lg-0">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body text-center p-4">
+                    <div class="profile-pic mb-4">
+                        {% if user.profile_pic %}
+                            <img src="{{ url_for('static', filename=user.profile_pic) }}" alt="{{ user.username }}" class="rounded-circle img-thumbnail" width="120" height="120">
+                        {% else %}
+                            <div class="profile-avatar">
+                                <span>{{ user.username[0].upper() }}</span>
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <h4 class="fw-bold mb-1">{{ user.username }}</h4>
+                    <p class="text-muted mb-3">{{ user.email }}</p>
+                    
+                    <div class="d-grid">
+                        <button class="btn btn-outline-primary" id="uploadProfilePic">
+                            <i class="fas fa-camera me-2"></i> Change Profile Picture
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">Profile Completion</h5>
+                    
+                    {% set completion = 100 if user.education and user.skills and user.interests and user.location else (25 * (1 if user.education else 0) + 25 * (1 if user.skills else 0) + 25 * (1 if user.interests else 0) + 25 * (1 if user.location else 0)) %}
+                    
+                    <div class="progress mb-3" style="height: 10px;">
+                        <div class="progress-bar bg-success" role="progressbar" style="width: {{ completion }}%;" aria-valuenow="{{ completion }}" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    
+                    <p class="text-center fw-bold mb-3">{{ completion }}% Complete</p>
+                    
+                    <div class="profile-checklist">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-{% if user.education %}check-circle text-success{% else %}circle text-muted{% endif %} me-2"></i>
+                            <span class="{% if not user.education %}text-muted{% endif %}">Education Information</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-{% if user.skills %}check-circle text-success{% else %}circle text-muted{% endif %} me-2"></i>
+                            <span class="{% if not user.skills %}text-muted{% endif %}">Skills</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-{% if user.interests %}check-circle text-success{% else %}circle text-muted{% endif %} me-2"></i>
+                            <span class="{% if not user.interests %}text-muted{% endif %}">Interests</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-{% if user.location %}check-circle text-success{% else %}circle text-muted{% endif %} me-2"></i>
+                            <span class="{% if not user.location %}text-muted{% endif %}">Location Preference</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white p-4 border-0">
+                    <h4 class="fw-bold mb-0">Edit Profile</h4>
+                    <p class="text-muted mb-0">Update your information to get better internship recommendations</p>
+                </div>
+                
+                <div class="card-body p-4">
+                    <form method="POST" action="{{ url_for('profile') }}">
+                        <!-- Education Section -->
+                        <div class="mb-4">
+                            <label for="education" class="form-label fw-bold">Education</label>
+                            <select class="form-select" id="education" name="education">
+                                <option value="" {% if not user.education %}selected{% endif %}>Select your highest education level</option>
+                                <option value="High School" {% if user.education == 'High School' %}selected{% endif %}>High School</option>
+                                <option value="Diploma" {% if user.education == 'Diploma' %}selected{% endif %}>Diploma</option>
+                                <option value="Bachelor's - B.Tech/B.E. (Engineering)" {% if user.education == 'Bachelor\'s - B.Tech/B.E. (Engineering)' %}selected{% endif %}>Bachelor's - B.Tech/B.E. (Engineering)</option>
+                                <option value="Bachelor's - B.Sc (Science)" {% if user.education == 'Bachelor\'s - B.Sc (Science)' %}selected{% endif %}>Bachelor's - B.Sc (Science)</option>
+                                <option value="Bachelor's - BBA/BMS (Business)" {% if user.education == 'Bachelor\'s - BBA/BMS (Business)' %}selected{% endif %}>Bachelor's - BBA/BMS (Business)</option>
+                                <option value="Bachelor's - B.Com (Commerce)" {% if user.education == 'Bachelor\'s - B.Com (Commerce)' %}selected{% endif %}>Bachelor's - B.Com (Commerce)</option>
+                                <option value="Bachelor's - BA (Arts)" {% if user.education == 'Bachelor\'s - BA (Arts)' %}selected{% endif %}>Bachelor's - BA (Arts)</option>
+                                <option value="Master's - M.Tech/M.E. (Engineering)" {% if user.education == 'Master\'s - M.Tech/M.E. (Engineering)' %}selected{% endif %}>Master's - M.Tech/M.E. (Engineering)</option>
+                                <option value="Master's - M.Sc (Science)" {% if user.education == 'Master\'s - M.Sc (Science)' %}selected{% endif %}>Master's - M.Sc (Science)</option>
+                                <option value="Master's - MBA (Business)" {% if user.education == 'Master\'s - MBA (Business)' %}selected{% endif %}>Master's - MBA (Business)</option>
+                                <option value="Master's - M.Com (Commerce)" {% if user.education == 'Master\'s - M.Com (Commerce)' %}selected{% endif %}>Master's - M.Com (Commerce)</option>
+                                <option value="Master's - MA (Arts)" {% if user.education == 'Master\'s - MA (Arts)' %}selected{% endif %}>Master's - MA (Arts)</option>
+                                <option value="Ph.D." {% if user.education == 'Ph.D.' %}selected{% endif %}>Ph.D.</option>
+                            </select>
+                            <div class="form-text">Select your highest level of education to help us find relevant internships.</div>
+                        </div>
+                        
+                        <!-- Skills Section -->
+                        <div class="mb-4">
+                            <label for="skills" class="form-label fw-bold">Skills</label>
+                            <textarea class="form-control" id="skills" name="skills" rows="3" placeholder="Enter your skills (e.g., Python, Data Analysis, Content Writing, Digital Marketing)">{{ user.skills }}</textarea>
+                            <div class="form-text">List your skills separated by commas. Include both technical and soft skills.</div>
+                        </div>
+                        
+                        <!-- Suggested Skills -->
+                        <div class="mb-4">
+                            <label class="form-label">Suggested Skills</label>
+                            <div class="suggested-skills">
+                                <div class="d-flex flex-wrap gap-2">
+                                    <span class="badge bg-light text-dark border skill-badge" data-skill="Python">Python</span>
+                                    <span class="badge bg-light text-dark border skill-badge" data-skill="Java">Java</span>
+                                    <span class="badge bg-light text-dark border skill-badge" data-skill="JavaScript">JavaScript</span>
+                                    <span class="badge bg-light text-dark border skill-badge" data-skill="HTML/CSS">HTML/CSS</span>
+                                    <span class="badge bg-light text-dark border skill-badge" data-skill="React">React</span>
+                                    <span class="badge bg-light text-dark border skill-badge" data-skill="Data Analysis">Data Analysis</span>
+                                    <span class="badge bg-light text-dark border skill-badge" data-skill="Machine Learning">Machine Learning</span>
+                                    <span class="badge bg-light text-dark border skill-badge" data-skill="SQL">SQL</span>
+                                    <span class="badge bg-light text-dark border skill-badge" data-skill="Excel">Excel</span>
+                                    <span class="badge bg-light text-dark border skill-badge" data-skill="Digital Marketing">Digital Marketing</span>
+                                    <span class="badge bg-light text-dark border skill-badge" data-skill="Content Writing">Content Writing</span>
+                                    <span class="badge bg-light text-dark border skill-badge" data-skill="Graphic Design">Graphic Design</span>
+                                    <span class="badge bg-light text-dark border skill-badge" data-skill="Communication">Communication</span>
+                                    <span class="badge bg-light text-dark border skill-badge" data-skill="Project Management">Project Management</span>
+                                    <span class="badge bg-light text-dark border skill-badge" data-skill="Leadership">Leadership</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Interests Section -->
+                        <div class="mb-4">
+                            <label for="interests" class="form-label fw-bold">Sector Interests</label>
+                            <textarea class="form-control" id="interests" name="interests" rows="3" placeholder="Enter your areas of interest (e.g., Software Development, Data Science, Marketing, Finance)">{{ user.interests }}</textarea>
+                            <div class="form-text">List the sectors or fields you're interested in, separated by commas.</div>
+                        </div>
+                        
+                        <!-- Suggested Interests -->
+                        <div class="mb-4">
+                            <label class="form-label">Suggested Sectors</label>
+                            <div class="suggested-interests">
+                                <div class="d-flex flex-wrap gap-2">
+                                    <span class="badge bg-light text-dark border interest-badge" data-interest="Information Technology">Information Technology</span>
+                                    <span class="badge bg-light text-dark border interest-badge" data-interest="Software Development">Software Development</span>
+                                    <span class="badge bg-light text-dark border interest-badge" data-interest="Data Science">Data Science</span>
+                                    <span class="badge bg-light text-dark border interest-badge" data-interest="Artificial Intelligence">Artificial Intelligence</span>
+                                    <span class="badge bg-light text-dark border interest-badge" data-interest="Marketing">Marketing</span>
+                                    <span class="badge bg-light text-dark border interest-badge" data-interest="Digital Marketing">Digital Marketing</span>
+                                    <span class="badge bg-light text-dark border interest-badge" data-interest="Finance">Finance</span>
+                                    <span class="badge bg-light text-dark border interest-badge" data-interest="Human Resources">Human Resources</span>
+                                    <span class="badge bg-light text-dark border interest-badge" data-interest="Operations">Operations</span>
+                                    <span class="badge bg-light text-dark border interest-badge" data-interest="Design">Design</span>
+                                    <span class="badge bg-light text-dark border interest-badge" data-interest="Content">Content</span>
+                                    <span class="badge bg-light text-dark border interest-badge" data-interest="Engineering">Engineering</span>
+                                    <span class="badge bg-light text-dark border interest-badge" data-interest="Research">Research</span>
+                                    <span class="badge bg-light text-dark border interest-badge" data-interest="Biotechnology">Biotechnology</span>
+                                    <span class="badge bg-light text-dark border interest-badge" data-interest="Healthcare">Healthcare</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Location Section -->
+                        <div class="mb-4">
+                            <label for="location" class="form-label fw-bold">Location Preference</label>
+                            <select class="form-select" id="location" name="location">
+                                <option value="" {% if not user.location %}selected{% endif %}>Select your preferred location</option>
+                                <option value="Remote" {% if user.location == 'Remote' %}selected{% endif %}>Remote</option>
+                                <option value="Anywhere in India" {% if user.location == 'Anywhere in India' %}selected{% endif %}>Anywhere in India</option>
+                                <option value="Delhi, NCR" {% if user.location == 'Delhi, NCR' %}selected{% endif %}>Delhi, NCR</option>
+                                <option value="Mumbai, Maharashtra" {% if user.location == 'Mumbai, Maharashtra' %}selected{% endif %}>Mumbai, Maharashtra</option>
+                                <option value="Bangalore, Karnataka" {% if user.location == 'Bangalore, Karnataka' %}selected{% endif %}>Bangalore, Karnataka</option>
+                                <option value="Hyderabad, Telangana" {% if user.location == 'Hyderabad, Telangana' %}selected{% endif %}>Hyderabad, Telangana</option>
+                                <option value="Chennai, Tamil Nadu" {% if user.location == 'Chennai, Tamil Nadu' %}selected{% endif %}>Chennai, Tamil Nadu</option>
+                                <option value="Kolkata, West Bengal" {% if user.location == 'Kolkata, West Bengal' %}selected{% endif %}>Kolkata, West Bengal</option>
+                                <option value="Pune, Maharashtra" {% if user.location == 'Pune, Maharashtra' %}selected{% endif %}>Pune, Maharashtra</option>
+                                <option value="Ahmedabad, Gujarat" {% if user.location == 'Ahmedabad, Gujarat' %}selected{% endif %}>Ahmedabad, Gujarat</option>
+                                <option value="Jaipur, Rajasthan" {% if user.location == 'Jaipur, Rajasthan' %}selected{% endif %}>Jaipur, Rajasthan</option>
+                                <option value="Lucknow, Uttar Pradesh" {% if user.location == 'Lucknow, Uttar Pradesh' %}selected{% endif %}>Lucknow, Uttar Pradesh</option>
+                                <option value="Bhubaneswar, Odisha" {% if user.location == 'Bhubaneswar, Odisha' %}selected{% endif %}>Bhubaneswar, Odisha</option>
+                                <option value="Chandigarh" {% if user.location == 'Chandigarh' %}selected{% endif %}>Chandigarh</option>
+                                <option value="Indore, Madhya Pradesh" {% if user.location == 'Indore, Madhya Pradesh' %}selected{% endif %}>Indore, Madhya Pradesh</option>
+                                <option value="Kochi, Kerala" {% if user.location == 'Kochi, Kerala' %}selected{% endif %}>Kochi, Kerala</option>
+                                <option value="Coimbatore, Tamil Nadu" {% if user.location == 'Coimbatore, Tamil Nadu' %}selected{% endif %}>Coimbatore, Tamil Nadu</option>
+                                <option value="Nagpur, Maharashtra" {% if user.location == 'Nagpur, Maharashtra' %}selected{% endif %}>Nagpur, Maharashtra</option>
+                                <option value="Vadodara, Gujarat" {% if user.location == 'Vadodara, Gujarat' %}selected{% endif %}>Vadodara, Gujarat</option>
+                            </select>
+                            <div class="form-text">Select your preferred location for internships.</div>
+                        </div>
+                        
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg">Save Profile</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Resume Section -->
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-header bg-white p-4 border-0">
+                    <h4 class="fw-bold mb-0">Resume</h4>
+                    <p class="text-muted mb-0">Upload your resume to apply for internships easily</p>
+                </div>
+                
+                <div class="card-body p-4">
+                    {% if user.resume_path %}
+                        <div class="alert alert-success d-flex align-items-center mb-4" role="alert">
+                            <i class="fas fa-check-circle me-2"></i>
+                            <div>
+                                Your resume has been uploaded successfully.
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-file-pdf fa-2x text-danger me-3"></i>
+                                <div>
+                                    <h6 class="mb-0">Your Resume</h6>
+                                    <p class="text-muted small mb-0">Last updated: {{ user.resume_path.split('_')[0] }}</p>
+                                </div>
+                            </div>
+                            <div>
+                                <a href="{{ url_for('static', filename=user.resume_path) }}" class="btn btn-sm btn-outline-primary me-2" target="_blank">
+                                    <i class="fas fa-eye me-1"></i> View
+                                </a>
+                                <button class="btn btn-sm btn-outline-danger" id="deleteResume">
+                                    <i class="fas fa-trash me-1"></i> Delete
+                                </button>
+                            </div>
+                        </div>
+                    {% endif %}
+                    
+                    <form action="#" method="POST" enctype="multipart/form-data" id="resumeForm">
+                        <div class="mb-3">
+                            <label for="resume" class="form-label">Upload Resume</label>
+                            <input class="form-control" type="file" id="resume" name="resume" accept=".pdf,.doc,.docx">
+                            <div class="form-text">Accepted formats: PDF, DOC, DOCX. Max size: 5MB</div>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-outline-primary">
+                                <i class="fas fa-upload me-2"></i> Upload Resume
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Account Settings -->
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-header bg-white p-4 border-0">
+                    <h4 class="fw-bold mb-0">Account Settings</h4>
+                    <p class="text-muted mb-0">Manage your account preferences</p>
+                </div>
+                
+                <div class="card-body p-4">
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-3">Change Password</h6>
+                        <form action="#" method="POST" id="passwordForm">
+                            <div class="mb-3">
+                                <label for="currentPassword" class="form-label">Current Password</label>
+                                <input type="password" class="form-control" id="currentPassword" name="current_password" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="newPassword" class="form-label">New Password</label>
+                                <input type="password" class="form-control" id="newPassword" name="new_password" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="confirmPassword" class="form-label">Confirm New Password</label>
+                                <input type="password" class="form-control" id="confirmPassword" name="confirm_password" required>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Change Password</button>
+                        </form>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-3">Notification Preferences</h6>
+                        <div class="form-check form-switch mb-2">
+                            <input class="form-check-input" type="checkbox" id="emailNotifications" checked>
+                            <label class="form-check-label" for="emailNotifications">Email Notifications</label>
+                        </div>
+                        <div class="form-check form-switch mb-2">
+                            <input class="form-check-input" type="checkbox" id="applicationUpdates" checked>
+                            <label class="form-check-label" for="applicationUpdates">Application Status Updates</label>
+                        </div>
+                        <div class="form-check form-switch mb-2">
+                            <input class="form-check-input" type="checkbox" id="newInternships" checked>
+                            <label class="form-check-label" for="newInternships">New Internship Recommendations</label>
+                        </div>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="marketingEmails">
+                            <label class="form-check-label" for="marketingEmails">Marketing Emails</label>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div>
+                        <h6 class="fw-bold mb-3 text-danger">Danger Zone</h6>
+                        <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteAccountModal">
+                            <i class="fas fa-trash-alt me-2"></i> Delete Account
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Account Modal -->
+<div class="modal fade" id="deleteAccountModal" tabindex="-1" aria-labelledby="deleteAccountModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="deleteAccountModalLabel">Delete Account</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center mb-4">
+                    <i class="fas fa-exclamation-triangle text-warning fa-3x mb-3"></i>
+                    <h5 class="fw-bold">Are you sure you want to delete your account?</h5>
+                    <p class="text-muted">This action cannot be undone. All your data will be permanently removed.</p>
+                </div>
+                
+                <form id="deleteAccountForm">
+                    <div class="mb-3">
+                        <label for="deleteConfirmPassword" class="form-label">Enter your password to confirm</label>
+                        <input type="password" class="form-control" id="deleteConfirmPassword" required>
+                    </div>
+                    
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="confirmDelete" required>
+                        <label class="form-check-label" for="confirmDelete">
+                            I understand that this action is irreversible
+                        </label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete Account</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .profile-avatar {
+        width: 120px;
+        height: 120px;
+        background-color: #4285f4;
+        color: white;
+        font-size: 48px;
+        font-weight: bold;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+    }
+    
+    .skill-badge, .interest-badge {
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    
+    .skill-badge:hover, .interest-badge:hover {
+        background-color: #e9ecef !important;
+    }
+    
+    .skill-badge.selected, .interest-badge.selected {
+        background-color: #4285f4 !important;
+        color: white !important;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Skill badges click handler
+        const skillBadges = document.querySelectorAll('.skill-badge');
+        const skillsInput = document.getElementById('skills');
+        
+        skillBadges.forEach(badge => {
+            badge.addEventListener('click', function() {
+                const skill = this.getAttribute('data-skill');
+                let currentSkills = skillsInput.value ? skillsInput.value.split(',').map(s => s.trim()) : [];
+                
+                if (currentSkills.includes(skill)) {
+                    // Remove skill
+                    currentSkills = currentSkills.filter(s => s !== skill);
+                    this.classList.remove('selected');
+                } else {
+                    // Add skill
+                    currentSkills.push(skill);
+                    this.classList.add('selected');
+                }
+                
+                skillsInput.value = currentSkills.join(', ');
+            });
+            
+            // Pre-select badges based on current skills
+            if (skillsInput.value && skillsInput.value.includes(badge.getAttribute('data-skill'))) {
+                badge.classList.add('selected');
+            }
+        });
+        
+        // Interest badges click handler
+        const interestBadges = document.querySelectorAll('.interest-badge');
+        const interestsInput = document.getElementById('interests');
+        
+        interestBadges.forEach(badge => {
+            badge.addEventListener('click', function() {
+                const interest = this.getAttribute('data-interest');
+                let currentInterests = interestsInput.value ? interestsInput.value.split(',').map(i => i.trim()) : [];
+                
+                if (currentInterests.includes(interest)) {
+                    // Remove interest
+                    currentInterests = currentInterests.filter(i => i !== interest);
+                    this.classList.remove('selected');
+                } else {
+                    // Add interest
+                    currentInterests.push(interest);
+                    this.classList.add('selected');
+                }
+                
+                interestsInput.value = currentInterests.join(', ');
+            });
+            
+            // Pre-select badges based on current interests
+            if (interestsInput.value && interestsInput.value.includes(badge.getAttribute('data-interest'))) {
+                badge.classList.add('selected');
+            }
+        });
+        
+        // Password form validation
+        const passwordForm = document.getElementById('passwordForm');
+        const newPassword = document.getElementById('newPassword');
+        const confirmPassword = document.getElementById('confirmPassword');
+        
+        passwordForm.addEventListener('submit', function(e) {
+            if (newPassword.value !== confirmPassword.value) {
+                e.preventDefault();
+                alert('New password and confirmation do not match');
+            }
+        });
+        
+        // Resume form handling
+        const resumeForm = document.getElementById('resumeForm');
+        const resumeInput = document.getElementById('resume');
+        
+        resumeForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!resumeInput.files || resumeInput.files.length === 0) {
+                alert('Please select a file to upload');
+                return;
+            }
+            
+            const file = resumeInput.files[0];
+            const maxSize = 5 * 1024 * 1024; // 5MB
+            
+            if (file.size > maxSize) {
+                alert('File size exceeds 5MB limit');
+                return;
+            }
+            
+            // In a real app, this would submit the form
+            alert('Resume uploaded successfully!');
+            
+            // Simulate successful upload
+            const fileExtension = file.name.split('.').pop().toLowerCase();
+            const iconClass = fileExtension === 'pdf' ? 'fa-file-pdf text-danger' : 'fa-file-word text-primary';
+            
+            const successAlert = document.createElement('div');
+            successAlert.className = 'alert alert-success d-flex align-items-center mb-4';
+            successAlert.innerHTML = `
+                <i class="fas fa-check-circle me-2"></i>
+                <div>Your resume has been uploaded successfully.</div>
+            `;
+            
+            const fileDisplay = document.createElement('div');
+            fileDisplay.className = 'd-flex align-items-center justify-content-between mb-4';
+            fileDisplay.innerHTML = `
+                <div class="d-flex align-items-center">
+                    <i class="fas ${iconClass} fa-2x me-3"></i>
+                    <div>
+                        <h6 class="mb-0">${file.name}</h6>
+                        <p class="text-muted small mb-0">Last updated: ${new Date().toLocaleDateString()}</p>
+                    </div>
+                </div>
+                <div>
+                    <button class="btn btn-sm btn-outline-primary me-2">
+                        <i class="fas fa-eye me-1"></i> View
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger">
+                        <i class="fas fa-trash me-1"></i> Delete
+                    </button>
+                </div>
+            `;
+            
+            // Clear the form and add the success message
+            resumeForm.reset();
+            resumeForm.parentNode.insertBefore(successAlert, resumeForm);
+            resumeForm.parentNode.insertBefore(fileDisplay, resumeForm);
+        });
+        
+        // Delete account confirmation
+        const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+        
+        confirmDeleteBtn.addEventListener('click', function() {
+            const password = document.getElementById('deleteConfirmPassword').value;
+            const confirmCheckbox = document.getElementById('confirmDelete').checked;
+            
+            if (!password) {
+                alert('Please enter your password to confirm');
+                return;
+            }
+            
+            if (!confirmCheckbox) {
+                alert('Please confirm that you understand this action is irreversible');
+                return;
+            }
+            
+            // In a real app, this would submit a request to delete the account
+            alert('Account deletion request submitted');
+            
+            // Close the modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('deleteAccountModal'));
+            modal.hide();
+        });
+    });
+</script>
+{% endblock %}
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

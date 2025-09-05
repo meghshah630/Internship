@@ -1,0 +1,416 @@
+{% extends 'base.html' %}
+
+{% block title %}My Applications - PM Internship Recommender{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Page Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold mb-0">My Applications</h2>
+            <p class="text-muted">Track and manage your internship applications</p>
+        </div>
+    </div>
+    
+    <!-- Applications Stats -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3 mb-md-0">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4 text-center">
+                    <div class="icon-box bg-primary-light rounded-circle mx-auto mb-3">
+                        <i class="fas fa-file-alt text-primary"></i>
+                    </div>
+                    <h5 class="fw-bold mb-1">Total</h5>
+                    <h3 class="mb-0">{{ applications|length }}</h3>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-3 mb-md-0">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4 text-center">
+                    <div class="icon-box bg-warning-light rounded-circle mx-auto mb-3">
+                        <i class="fas fa-hourglass-half text-warning"></i>
+                    </div>
+                    <h5 class="fw-bold mb-1">Pending</h5>
+                    <h3 class="mb-0">{{ applications|selectattr('status', 'equalto', 'Applied')|list|length + applications|selectattr('status', 'equalto', 'Reviewing')|list|length }}</h3>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-3 mb-md-0">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4 text-center">
+                    <div class="icon-box bg-success-light rounded-circle mx-auto mb-3">
+                        <i class="fas fa-check-circle text-success"></i>
+                    </div>
+                    <h5 class="fw-bold mb-1">Accepted</h5>
+                    <h3 class="mb-0">{{ applications|selectattr('status', 'equalto', 'Accepted')|list|length }}</h3>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4 text-center">
+                    <div class="icon-box bg-danger-light rounded-circle mx-auto mb-3">
+                        <i class="fas fa-times-circle text-danger"></i>
+                    </div>
+                    <h5 class="fw-bold mb-1">Rejected</h5>
+                    <h3 class="mb-0">{{ applications|selectattr('status', 'equalto', 'Rejected')|list|length }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Applications List -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <!-- Filters -->
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-primary filter-btn active" data-filter="all">All</button>
+                            <button class="btn btn-outline-primary filter-btn" data-filter="applied">Applied</button>
+                            <button class="btn btn-outline-primary filter-btn" data-filter="reviewing">Reviewing</button>
+                            <button class="btn btn-outline-primary filter-btn" data-filter="accepted">Accepted</button>
+                            <button class="btn btn-outline-primary filter-btn" data-filter="rejected">Rejected</button>
+                        </div>
+                        
+                        <div class="d-flex align-items-center">
+                            <label for="sortOrder" class="me-2">Sort by:</label>
+                            <select class="form-select form-select-sm" id="sortOrder">
+                                <option value="newest">Newest First</option>
+                                <option value="oldest">Oldest First</option>
+                                <option value="company">Company Name</option>
+                                <option value="status">Status</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    {% if applications %}
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Internship</th>
+                                        <th>Company</th>
+                                        <th>Applied Date</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for application in applications %}
+                                        <tr class="application-row" data-status="{{ application.status|lower }}">
+                                            <td>
+                                                <a href="{{ url_for('internship_detail', internship_id=application.internship_id) }}" class="text-decoration-none fw-bold">
+                                                    {{ application.title }}
+                                                </a>
+                                            </td>
+                                            <td>{{ application.company }}</td>
+                                            <td>{{ application.applied_date.split(' ')[0] }}</td>
+                                            <td>
+                                                {% if application.status == 'Applied' %}
+                                                    <span class="badge bg-info">Applied</span>
+                                                {% elif application.status == 'Reviewing' %}
+                                                    <span class="badge bg-warning">Reviewing</span>
+                                                {% elif application.status == 'Accepted' %}
+                                                    <span class="badge bg-success">Accepted</span>
+                                                {% elif application.status == 'Rejected' %}
+                                                    <span class="badge bg-danger">Rejected</span>
+                                                {% else %}
+                                                    <span class="badge bg-secondary">{{ application.status }}</span>
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                <div class="dropdown">
+                                                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="actionDropdown{{ application.id }}" data-bs-toggle="dropdown" aria-expanded="false">
+                                                        Actions
+                                                    </button>
+                                                    <ul class="dropdown-menu" aria-labelledby="actionDropdown{{ application.id }}">
+                                                        <li><a class="dropdown-item" href="{{ url_for('internship_detail', internship_id=application.internship_id) }}"><i class="fas fa-eye me-2"></i> View Internship</a></li>
+                                                        <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#applicationModal{{ application.id }}"><i class="fas fa-file-alt me-2"></i> View Application</a></li>
+                                                        <li><hr class="dropdown-divider"></li>
+                                                        <li><a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#withdrawModal{{ application.id }}"><i class="fas fa-times-circle me-2"></i> Withdraw Application</a></li>
+                                                    </ul>
+                                                </div>
+                                                
+                                                <!-- Application Modal -->
+                                                <div class="modal fade" id="applicationModal{{ application.id }}" tabindex="-1" aria-labelledby="applicationModalLabel{{ application.id }}" aria-hidden="true">
+                                                    <div class="modal-dialog modal-lg modal-dialog-centered">
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h5 class="modal-title fw-bold" id="applicationModalLabel{{ application.id }}">Application Details</h5>
+                                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                                    <div>
+                                                                        <h5 class="fw-bold mb-1">{{ application.title }}</h5>
+                                                                        <p class="text-muted mb-0">{{ application.company }}</p>
+                                                                    </div>
+                                                                    <div>
+                                                                        {% if application.status == 'Applied' %}
+                                                                            <span class="badge bg-info">Applied</span>
+                                                                        {% elif application.status == 'Reviewing' %}
+                                                                            <span class="badge bg-warning">Reviewing</span>
+                                                                        {% elif application.status == 'Accepted' %}
+                                                                            <span class="badge bg-success">Accepted</span>
+                                                                        {% elif application.status == 'Rejected' %}
+                                                                            <span class="badge bg-danger">Rejected</span>
+                                                                        {% else %}
+                                                                            <span class="badge bg-secondary">{{ application.status }}</span>
+                                                                        {% endif %}
+                                                                    </div>
+                                                                </div>
+                                                                
+                                                                <div class="row mb-3">
+                                                                    <div class="col-md-6">
+                                                                        <p class="mb-1"><strong>Applied Date:</strong></p>
+                                                                        <p>{{ application.applied_date }}</p>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <p class="mb-1"><strong>Last Updated:</strong></p>
+                                                                        <p>{{ application.last_updated }}</p>
+                                                                    </div>
+                                                                </div>
+                                                                
+                                                                <div class="mb-3">
+                                                                    <h6 class="fw-bold">Cover Letter</h6>
+                                                                    <div class="p-3 bg-light rounded">
+                                                                        <p class="mb-0">{{ application.cover_letter }}</p>
+                                                                    </div>
+                                                                </div>
+                                                                
+                                                                {% if application.resume_path %}
+                                                                    <div class="mb-3">
+                                                                        <h6 class="fw-bold">Resume</h6>
+                                                                        <div class="d-flex align-items-center">
+                                                                            <i class="fas fa-file-pdf fa-2x text-danger me-3"></i>
+                                                                            <div>
+                                                                                <p class="mb-0">Resume.pdf</p>
+                                                                                <a href="{{ url_for('static', filename=application.resume_path) }}" target="_blank" class="btn btn-sm btn-outline-primary mt-2">
+                                                                                    <i class="fas fa-download me-1"></i> Download
+                                                                                </a>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                {% endif %}
+                                                                
+                                                                {% if application.status == 'Accepted' %}
+                                                                    <div class="alert alert-success mt-3">
+                                                                        <h6 class="fw-bold">Congratulations!</h6>
+                                                                        <p class="mb-0">Your application has been accepted. The company will contact you soon with further details.</p>
+                                                                    </div>
+                                                                {% elif application.status == 'Rejected' %}
+                                                                    <div class="alert alert-danger mt-3">
+                                                                        <h6 class="fw-bold">Application Not Selected</h6>
+                                                                        <p class="mb-0">Thank you for your interest. Unfortunately, your application was not selected for this position.</p>
+                                                                    </div>
+                                                                {% endif %}
+                                                            </div>
+                                                            <div class="modal-footer">
+                                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                                                <a href="{{ url_for('internship_detail', internship_id=application.internship_id) }}" class="btn btn-primary">View Internship</a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                                <!-- Withdraw Modal -->
+                                                <div class="modal fade" id="withdrawModal{{ application.id }}" tabindex="-1" aria-labelledby="withdrawModalLabel{{ application.id }}" aria-hidden="true">
+                                                    <div class="modal-dialog modal-dialog-centered">
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h5 class="modal-title fw-bold" id="withdrawModalLabel{{ application.id }}">Withdraw Application</h5>
+                                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                <div class="text-center mb-4">
+                                                                    <i class="fas fa-exclamation-triangle text-warning fa-3x mb-3"></i>
+                                                                    <h5 class="fw-bold">Are you sure you want to withdraw your application?</h5>
+                                                                    <p class="text-muted">This action cannot be undone. You will need to apply again if you change your mind.</p>
+                                                                </div>
+                                                                
+                                                                <div class="mb-3">
+                                                                    <label for="withdrawReason{{ application.id }}" class="form-label">Reason for withdrawing (optional)</label>
+                                                                    <select class="form-select" id="withdrawReason{{ application.id }}">
+                                                                        <option value="" selected>Select a reason</option>
+                                                                        <option value="accepted_another">Accepted another offer</option>
+                                                                        <option value="no_longer_interested">No longer interested</option>
+                                                                        <option value="location_issue">Location issues</option>
+                                                                        <option value="timing_issue">Timing/schedule conflict</option>
+                                                                        <option value="other">Other</option>
+                                                                    </select>
+                                                                </div>
+                                                            </div>
+                                                            <div class="modal-footer">
+                                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                                <button type="button" class="btn btn-danger withdraw-btn" data-application-id="{{ application.id }}">Withdraw Application</button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-5">
+                            <img src="{{ url_for('static', filename='images/no-applications.png') }}" alt="No Applications" class="img-fluid mb-3" style="max-height: 200px;">
+                            <h4 class="fw-bold">No applications yet</h4>
+                            <p class="text-muted mb-4">You haven't applied to any internships yet. Start exploring opportunities!</p>
+                            <a href="{{ url_for('internships') }}" class="btn btn-primary">Browse Internships</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .icon-box {
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .bg-primary-light {
+        background-color: rgba(66, 133, 244, 0.1);
+    }
+    
+    .bg-success-light {
+        background-color: rgba(52, 168, 83, 0.1);
+    }
+    
+    .bg-warning-light {
+        background-color: rgba(251, 188, 5, 0.1);
+    }
+    
+    .bg-danger-light {
+        background-color: rgba(234, 67, 53, 0.1);
+    }
+    
+    .filter-btn.active {
+        background-color: #4285f4;
+        color: white;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Filter buttons
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const applicationRows = document.querySelectorAll('.application-row');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Update active state
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Get filter value
+                const filter = this.getAttribute('data-filter');
+                
+                // Filter rows
+                applicationRows.forEach(row => {
+                    const status = row.getAttribute('data-status');
+                    
+                    if (filter === 'all' || status === filter) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Sort order
+        const sortOrder = document.getElementById('sortOrder');
+        const tbody = document.querySelector('tbody');
+        
+        sortOrder.addEventListener('change', function() {
+            const rows = Array.from(applicationRows);
+            const sortBy = this.value;
+            
+            rows.sort((a, b) => {
+                if (sortBy === 'newest') {
+                    const dateA = new Date(a.cells[2].textContent);
+                    const dateB = new Date(b.cells[2].textContent);
+                    return dateB - dateA;
+                } else if (sortBy === 'oldest') {
+                    const dateA = new Date(a.cells[2].textContent);
+                    const dateB = new Date(b.cells[2].textContent);
+                    return dateA - dateB;
+                } else if (sortBy === 'company') {
+                    return a.cells[1].textContent.localeCompare(b.cells[1].textContent);
+                } else if (sortBy === 'status') {
+                    return a.cells[3].textContent.localeCompare(b.cells[3].textContent);
+                }
+                return 0;
+            });
+            
+            // Re-append rows in sorted order
+            rows.forEach(row => tbody.appendChild(row));
+        });
+        
+        // Withdraw application
+        const withdrawBtns = document.querySelectorAll('.withdraw-btn');
+        
+        withdrawBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const applicationId = this.getAttribute('data-application-id');
+                const reason = document.getElementById(`withdrawReason${applicationId}`).value;
+                
+                // In a real app, you would send this data to the server
+                console.log('Withdrawing application:', applicationId, 'Reason:', reason);
+                
+                // Show success message
+                const modal = bootstrap.Modal.getInstance(document.getElementById(`withdrawModal${applicationId}`));
+                modal.hide();
+                
+                // Create and show alert
+                const alertDiv = document.createElement('div');
+                alertDiv.className = 'alert alert-success alert-dismissible fade show';
+                alertDiv.setAttribute('role', 'alert');
+                alertDiv.innerHTML = `
+                    <strong>Application withdrawn!</strong> Your application has been successfully withdrawn.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                `;
+                
+                document.querySelector('.container').insertBefore(alertDiv, document.querySelector('.container').firstChild);
+                
+                // Remove the row
+                const row = document.querySelector(`.application-row[data-application-id="${applicationId}"]`);
+                if (row) {
+                    row.remove();
+                }
+                
+                // Update stats
+                const totalStat = document.querySelector('.col-md-3:nth-child(1) h3');
+                const pendingStat = document.querySelector('.col-md-3:nth-child(2) h3');
+                
+                if (totalStat) {
+                    totalStat.textContent = parseInt(totalStat.textContent) - 1;
+                }
+                
+                if (pendingStat) {
+                    pendingStat.textContent = parseInt(pendingStat.textContent) - 1;
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

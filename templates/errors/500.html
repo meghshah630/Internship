@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Server Error - PM Internship Recommender{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <img src="{{ url_for('static', filename='images/500.png') }}" alt="Server Error" class="img-fluid mb-4" style="max-height: 300px;">
+            <h1 class="display-4 fw-bold mb-3">Oops! Something Went Wrong</h1>
+            <p class="lead text-muted mb-4">We're experiencing some technical difficulties. Our team has been notified and is working to fix the issue.</p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="{{ url_for('index') }}" class="btn btn-primary">
+                    <i class="fas fa-home me-2"></i> Back to Home
+                </a>
+                <button class="btn btn-outline-primary" onclick="window.location.reload()">
+                    <i class="fas fa-redo me-2"></i> Try Again
+                </button>
+            </div>
+            
+            <div class="mt-5">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-3">Need Help?</h5>
+                        <p class="mb-4">If the problem persists, please contact our support team:</p>
+                        <div class="d-flex justify-content-center gap-3">
+                            <a href="mailto:support@pminternship.gov.in" class="btn btn-outline-secondary">
+                                <i class="fas fa-envelope me-2"></i> Email Support
+                            </a>
+                            <a href="#" class="btn btn-outline-secondary">
+                                <i class="fas fa-headset me-2"></i> Live Chat
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <p class="small text-muted">Error Reference: {{ error_id if error_id else 'Unknown' }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Log error to console for debugging
+    console.error('Server error occurred. Reference: {{ error_id if error_id else "Unknown" }}');
+    
+    // Send error report to analytics (in a real app)
+    function sendErrorReport() {
+        // This would send error details to your analytics service
+        console.log('Error report sent');
+    }
+    
+    // Call the function
+    sendErrorReport();
+</script>
+{% endblock %}
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
