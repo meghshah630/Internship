@@ -1,0 +1,165 @@
+Collecting Flask==2.3.3 (from -r requirements.txt (line 2))
+  Downloading flask-2.3.3-py3-none-any.whl.metadata (3.6 kB)
+Collecting Flask-JWT-Extended==4.5.2 (from -r requirements.txt (line 3))
+  Downloading Flask_JWT_Extended-4.5.2-py2.py3-none-any.whl.metadata (3.8 kB)
+Collecting Flask-Cors==4.0.0 (from -r requirements.txt (line 4))
+  Downloading Flask_Cors-4.0.0-py2.py3-none-any.whl.metadata (5.4 kB)
+Collecting Werkzeug==2.3.7 (from -r requirements.txt (line 5))
+  Downloading werkzeug-2.3.7-py3-none-any.whl.metadata (4.1 kB)
+Collecting SQLAlchemy==2.0.20 (from -r requirements.txt (line 8))
+  Downloading SQLAlchemy-2.0.20-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.4 kB)
+Collecting requests==2.31.0 (from -r requirements.txt (line 11))
+  Downloading requests-2.31.0-py3-none-any.whl.metadata (4.6 kB)
+Collecting beautifulsoup4==4.12.2 (from -r requirements.txt (line 12))
+  Downloading beautifulsoup4-4.12.2-py3-none-any.whl.metadata (3.6 kB)
+Collecting lxml==4.9.3 (from -r requirements.txt (line 13))
+  Downloading lxml-4.9.3-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Collecting pandas==2.1.0 (from -r requirements.txt (line 16))
+  Downloading pandas-2.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (18 kB)
+Collecting numpy==1.25.2 (from -r requirements.txt (line 17))
+  Downloading numpy-1.25.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.6 kB)
+Collecting scikit-learn==1.3.0 (from -r requirements.txt (line 18))
+  Downloading scikit_learn-1.3.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+Collecting nltk==3.8.1 (from -r requirements.txt (line 21))
+  Downloading nltk-3.8.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting python-dotenv==1.0.0 (from -r requirements.txt (line 24))
+  Downloading python_dotenv-1.0.0-py3-none-any.whl.metadata (21 kB)
+Collecting Pillow==10.0.0 (from -r requirements.txt (line 25))
+  Downloading Pillow-10.0.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (9.5 kB)
+Collecting pycryptodome==3.18.0 (from -r requirements.txt (line 26))
+  Downloading pycryptodome-3.18.0-cp35-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.4 kB)
+Collecting email-validator==2.0.0.post2 (from -r requirements.txt (line 27))
+  Downloading email_validator-2.0.0.post2-py3-none-any.whl.metadata (25 kB)
+Collecting pytz==2023.3 (from -r requirements.txt (line 28))
+  Downloading pytz-2023.3-py2.py3-none-any.whl.metadata (22 kB)
+Collecting python-dateutil==2.8.2 (from -r requirements.txt (line 29))
+  Downloading python_dateutil-2.8.2-py2.py3-none-any.whl.metadata (8.2 kB)
+Collecting pytest==7.4.0 (from -r requirements.txt (line 32))
+  Downloading pytest-7.4.0-py3-none-any.whl.metadata (8.0 kB)
+Collecting coverage==7.3.1 (from -r requirements.txt (line 33))
+  Downloading coverage-7.3.1-cp311-cp311-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (8.1 kB)
+Collecting gunicorn==21.2.0 (from -r requirements.txt (line 36))
+  Downloading gunicorn-21.2.0-py3-none-any.whl.metadata (4.1 kB)
+Collecting Jinja2>=3.1.2 (from Flask==2.3.3->-r requirements.txt (line 2))
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting itsdangerous>=2.1.2 (from Flask==2.3.3->-r requirements.txt (line 2))
+  Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+Requirement already satisfied: click>=8.1.3 in /usr/local/lib/python3.11/site-packages (from Flask==2.3.3->-r requirements.txt (line 2)) (8.2.1)
+Collecting blinker>=1.6.2 (from Flask==2.3.3->-r requirements.txt (line 2))
+  Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+Collecting PyJWT<3.0,>=2.0 (from Flask-JWT-Extended==4.5.2->-r requirements.txt (line 3))
+  Downloading PyJWT-2.10.1-py3-none-any.whl.metadata (4.0 kB)
+Collecting MarkupSafe>=2.1.1 (from Werkzeug==2.3.7->-r requirements.txt (line 5))
+  Downloading MarkupSafe-3.0.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.0 kB)
+Requirement already satisfied: typing-extensions>=4.2.0 in /usr/local/lib/python3.11/site-packages (from SQLAlchemy==2.0.20->-r requirements.txt (line 8)) (4.14.1)
+Requirement already satisfied: greenlet!=0.4.17 in /usr/local/lib/python3.11/site-packages (from SQLAlchemy==2.0.20->-r requirements.txt (line 8)) (3.2.3)
+Collecting charset-normalizer<4,>=2 (from requests==2.31.0->-r requirements.txt (line 11))
+  Downloading charset_normalizer-3.4.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (36 kB)
+Requirement already satisfied: idna<4,>=2.5 in /usr/local/lib/python3.11/site-packages (from requests==2.31.0->-r requirements.txt (line 11)) (3.10)
+Collecting urllib3<3,>=1.21.1 (from requests==2.31.0->-r requirements.txt (line 11))
+  Downloading urllib3-2.5.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting certifi>=2017.4.17 (from requests==2.31.0->-r requirements.txt (line 11))
+  Downloading certifi-2025.8.3-py3-none-any.whl.metadata (2.4 kB)
+Collecting soupsieve>1.2 (from beautifulsoup4==4.12.2->-r requirements.txt (line 12))
+  Downloading soupsieve-2.8-py3-none-any.whl.metadata (4.6 kB)
+Collecting tzdata>=2022.1 (from pandas==2.1.0->-r requirements.txt (line 16))
+  Downloading tzdata-2025.2-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting scipy>=1.5.0 (from scikit-learn==1.3.0->-r requirements.txt (line 18))
+  Downloading scipy-1.16.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (61 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.0/62.0 kB 6.5 MB/s eta 0:00:00
+Collecting joblib>=1.1.1 (from scikit-learn==1.3.0->-r requirements.txt (line 18))
+  Downloading joblib-1.5.2-py3-none-any.whl.metadata (5.6 kB)
+Collecting threadpoolctl>=2.0.0 (from scikit-learn==1.3.0->-r requirements.txt (line 18))
+  Downloading threadpoolctl-3.6.0-py3-none-any.whl.metadata (13 kB)
+Collecting regex>=2021.8.3 (from nltk==3.8.1->-r requirements.txt (line 21))
+  Downloading regex-2025.9.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.5/40.5 kB 19.9 MB/s eta 0:00:00
+Collecting tqdm (from nltk==3.8.1->-r requirements.txt (line 21))
+  Downloading tqdm-4.67.1-py3-none-any.whl.metadata (57 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.7/57.7 kB 31.0 MB/s eta 0:00:00
+Collecting dnspython>=2.0.0 (from email-validator==2.0.0.post2->-r requirements.txt (line 27))
+  Downloading dnspython-2.7.0-py3-none-any.whl.metadata (5.8 kB)
+Collecting six>=1.5 (from python-dateutil==2.8.2->-r requirements.txt (line 29))
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting iniconfig (from pytest==7.4.0->-r requirements.txt (line 32))
+  Downloading iniconfig-2.1.0-py3-none-any.whl.metadata (2.7 kB)
+Requirement already satisfied: packaging in /usr/local/lib/python3.11/site-packages (from pytest==7.4.0->-r requirements.txt (line 32)) (25.0)
+Collecting pluggy<2.0,>=0.12 (from pytest==7.4.0->-r requirements.txt (line 32))
+  Downloading pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+Downloading flask-2.3.3-py3-none-any.whl (96 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 96.1/96.1 kB 48.7 MB/s eta 0:00:00
+Downloading Flask_JWT_Extended-4.5.2-py2.py3-none-any.whl (22 kB)
+Downloading Flask_Cors-4.0.0-py2.py3-none-any.whl (14 kB)
+Downloading werkzeug-2.3.7-py3-none-any.whl (242 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 242.2/242.2 kB 68.8 MB/s eta 0:00:00
+Downloading SQLAlchemy-2.0.20-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 116.0 MB/s eta 0:00:00
+Downloading requests-2.31.0-py3-none-any.whl (62 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.6/62.6 kB 32.7 MB/s eta 0:00:00
+Downloading beautifulsoup4-4.12.2-py3-none-any.whl (142 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 143.0/143.0 kB 75.2 MB/s eta 0:00:00
+Downloading lxml-4.9.3-cp311-cp311-manylinux_2_28_x86_64.whl (7.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.9/7.9 MB 121.2 MB/s eta 0:00:00
+Downloading pandas-2.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.6/12.6 MB 133.0 MB/s eta 0:00:00
+Downloading numpy-1.25.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.2/18.2 MB 113.0 MB/s eta 0:00:00
+Downloading scikit_learn-1.3.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (10.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.9/10.9 MB 117.7 MB/s eta 0:00:00
+Downloading nltk-3.8.1-py3-none-any.whl (1.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 126.4 MB/s eta 0:00:00
+Downloading python_dotenv-1.0.0-py3-none-any.whl (19 kB)
+Downloading Pillow-10.0.0-cp311-cp311-manylinux_2_28_x86_64.whl (3.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 32.5 MB/s eta 0:00:00
+Downloading pycryptodome-3.18.0-cp35-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 96.5 MB/s eta 0:00:00
+Downloading email_validator-2.0.0.post2-py3-none-any.whl (31 kB)
+Downloading pytz-2023.3-py2.py3-none-any.whl (502 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 502.3/502.3 kB 80.1 MB/s eta 0:00:00
+Downloading python_dateutil-2.8.2-py2.py3-none-any.whl (247 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 247.7/247.7 kB 106.5 MB/s eta 0:00:00
+Downloading pytest-7.4.0-py3-none-any.whl (323 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 323.6/323.6 kB 100.4 MB/s eta 0:00:00
+Downloading coverage-7.3.1-cp311-cp311-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (232 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 232.9/232.9 kB 91.0 MB/s eta 0:00:00
+Downloading gunicorn-21.2.0-py3-none-any.whl (80 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 44.7 MB/s eta 0:00:00
+Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Downloading certifi-2025.8.3-py3-none-any.whl (161 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 161.2/161.2 kB 79.2 MB/s eta 0:00:00
+Downloading charset_normalizer-3.4.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (150 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 150.3/150.3 kB 75.1 MB/s eta 0:00:00
+Downloading dnspython-2.7.0-py3-none-any.whl (313 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 313.6/313.6 kB 128.5 MB/s eta 0:00:00
+Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 54.5 MB/s eta 0:00:00
+Downloading joblib-1.5.2-py3-none-any.whl (308 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 308.4/308.4 kB 105.1 MB/s eta 0:00:00
+Downloading MarkupSafe-3.0.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (23 kB)
+Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+Downloading PyJWT-2.10.1-py3-none-any.whl (22 kB)
+Downloading regex-2025.9.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (798 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 799.0/799.0 kB 138.3 MB/s eta 0:00:00
+Downloading scipy-1.16.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (35.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.4/35.4 MB 132.9 MB/s eta 0:00:00
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading soupsieve-2.8-py3-none-any.whl (36 kB)
+Downloading threadpoolctl-3.6.0-py3-none-any.whl (18 kB)
+Downloading tzdata-2025.2-py2.py3-none-any.whl (347 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 347.8/347.8 kB 132.5 MB/s eta 0:00:00
+Downloading urllib3-2.5.0-py3-none-any.whl (129 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 129.8/129.8 kB 67.3 MB/s eta 0:00:00
+Downloading iniconfig-2.1.0-py3-none-any.whl (6.0 kB)
+Downloading tqdm-4.67.1-py3-none-any.whl (78 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.5/78.5 kB 42.9 MB/s eta 0:00:00
+Installing collected packages: pytz, urllib3, tzdata, tqdm, threadpoolctl, SQLAlchemy, soupsieve, six, regex, python-dotenv, PyJWT, pycryptodome, pluggy, Pillow, numpy, MarkupSafe, lxml, joblib, itsdangerous, iniconfig, gunicorn, dnspython, coverage, charset-normalizer, certifi, blinker, Werkzeug, scipy, requests, python-dateutil, pytest, nltk, Jinja2, email-validator, beautifulsoup4, scikit-learn, pandas, Flask, Flask-JWT-Extended, Flask-Cors
+  Attempting uninstall: Pillow
+    Found existing installation: pillow 10.2.0
+    Uninstalling pillow-10.2.0:
+      Successfully uninstalled pillow-10.2.0
+Successfully installed Flask-2.3.3 Flask-Cors-4.0.0 Flask-JWT-Extended-4.5.2 Jinja2-3.1.6 MarkupSafe-3.0.2 Pillow-10.0.0 PyJWT-2.10.1 SQLAlchemy-2.0.20 Werkzeug-2.3.7 beautifulsoup4-4.12.2 blinker-1.9.0 certifi-2025.8.3 charset-normalizer-3.4.3 coverage-7.3.1 dnspython-2.7.0 email-validator-2.0.0.post2 gunicorn-21.2.0 iniconfig-2.1.0 itsdangerous-2.2.0 joblib-1.5.2 lxml-4.9.3 nltk-3.8.1 numpy-1.25.2 pandas-2.1.0 pluggy-1.6.0 pycryptodome-3.18.0 pytest-7.4.0 python-dateutil-2.8.2 python-dotenv-1.0.0 pytz-2023.3 regex-2025.9.1 requests-2.31.0 scikit-learn-1.3.0 scipy-1.16.1 six-1.17.0 soupsieve-2.8 threadpoolctl-3.6.0 tqdm-4.67.1 tzdata-2025.2 urllib3-2.5.0
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+
+[notice] A new release of pip is available: 24.0 -> 25.2
+[notice] To update, run: pip install --upgrade pip

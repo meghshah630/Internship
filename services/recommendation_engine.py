@@ -34,7 +34,7 @@ class RecommendationEngine:
             return []
         
         # Extract user profile information
-        user_skills = self._tokenize(user.get('skills', ''))
+        user_skills = self._tokenize(user['skills'] or '')
         user_interests = self._tokenize(user.get('interests', ''))
         user_location = user.get('location', '').lower()
         user_education = user.get('education', '').lower()

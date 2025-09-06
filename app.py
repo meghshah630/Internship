@@ -141,7 +141,9 @@ def profile():
         return redirect(url_for('profile'))
     
     # Get user profile data
-    user = db.execute('SELECT * FROM users WHERE id = ?', (user_id,)).fetchone()
+    user_row = db.execute('SELECT * FROM users WHERE id = ?', (user_id,)).fetchone()
+    user = dict(user_row) if user_row else {}
+
     
     return render_template('profile/profile.html', user=user)
 
@@ -172,12 +174,13 @@ def recommendations():
     
     user_id = session['user_id']
     db = get_db()
-    user = db.execute('SELECT * FROM users WHERE id = ?', (user_id,)).fetchone()
-    
-    if not user['skills'] or not user['interests']:
+    user_row = db.execute('SELECT * FROM users WHERE id = ?', (user_id,)).fetchone()
+    user = dict(user_row) if user_row else {}
+
+    if not user.get('skills') or not user.get('interests'):
         flash('Please complete your profile to get recommendations', 'warning')
         return redirect(url_for('profile'))
-    
+   
     # Get all internships
     local_internships = db.execute('SELECT * FROM internships').fetchall()
     
@@ -187,7 +190,8 @@ def recommendations():
         external_internships = []
         print(f"Error fetching external internships: {e}")
     
-    all_internships = list(local_internships) + external_internships
+    local_internships_dicts = [dict(row) for row in local_internships]
+    all_internships = local_internships_dicts + external_internships
     
     # Get recommendations
     recommended_internships = recommendation_engine.get_recommendations(
@@ -201,7 +205,7 @@ def recommendations():
         internships=recommended_internships
     )
 
-@app.route('/internships/<int:internship_id>')
+@app.route('/internships/<string:internship_id>')
 def internship_detail(internship_id):
     if 'user_id' not in session:
         return redirect(url_for('login'))
@@ -215,7 +219,7 @@ def internship_detail(internship_id):
     
     return render_template('internships/detail.html', internship=internship)
 
-@app.route('/internships/apply/<int:internship_id>', methods=['GET', 'POST'])
+@app.route('/internships/apply/<string:internship_id>', methods=['GET', 'POST'])
 def apply_internship(internship_id):
     if 'user_id' not in session:
         return redirect(url_for('login'))
@@ -224,7 +228,16 @@ def apply_internship(internship_id):
     db = get_db()
     
     # Check if internship exists
-    internship = db.execute('SELECT * FROM internships WHERE id = ?', (internship_id,)).fetchone()
+    if internship_id.isdigit():
+        internship = db.execute('SELECT * FROM internships WHERE id = ?', (internship_id,)).fetchone()
+    else:
+        internship = None  # or handle external internship @app.route('/internships/apply/<int:internship_id>')
+
+
+    user_row = db.execute('SELECT * FROM users WHERE id = ?', (user_id,)).fetchone()
+    user = dict(user_row) if user_row else {}
+
+
     
     if not internship:
         flash('Internship not found', 'error')
@@ -260,7 +273,10 @@ def apply_internship(internship_id):
         flash('Application submitted successfully', 'success')
         return redirect(url_for('my_applications'))
     
-    return render_template('internships/apply.html', internship=internship)
+        # at the end of the route
+    return render_template('internships/apply.html', internship=internship, user=user)
+
+
 
 @app.route('/applications')
 def my_applications():
@@ -290,7 +306,8 @@ def dashboard():
     user_id = session['user_id']
     db = get_db()
     
-    user = db.execute('SELECT * FROM users WHERE id = ?', (user_id,)).fetchone()
+    user_row = db.execute('SELECT * FROM users WHERE id = ?', (user_id,)).fetchone()
+    user = dict(user_row) if user_row else {}
     
     # Get application statistics
     application_stats = db.execute(
@@ -317,11 +334,12 @@ def dashboard():
     
     # Check if profile is complete
     profile_complete = all([
-        user['education'],
-        user['skills'],
-        user['interests'],
-        user['location']
+    user.get('education'),
+    user.get('skills'),
+    user.get('interests'),
+    user.get('location')
     ])
+
     
     return render_template(
         'dashboard.html',
@@ -360,7 +378,9 @@ def api_internships():
 def api_recommendations():
     user_id = get_jwt_identity()
     db = get_db()
-    user = db.execute('SELECT * FROM users WHERE id = ?', (user_id,)).fetchone()
+    user_row = db.execute('SELECT * FROM users WHERE id = ?', (user_id,)).fetchone()
+    user = dict(user_row) if user_row else {}
+
     
     if not user:
         return jsonify({'error': 'User not found'}), 404

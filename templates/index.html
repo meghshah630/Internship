@@ -21,8 +21,12 @@
                 </div>
             </div>
             <div class="col-lg-6">
-                <img src="{{ url_for('static', filename='images/hero-image.png') }}" alt="Internship Recommendation" class="img-fluid rounded shadow-lg">
+            <img src="{{ url_for('static', filename='images/hero-image.jpg') }}" 
+            alt="Internship Recommendation" 
+            
+            style="height: 500px; object-fit: cover;">
             </div>
+
         </div>
     </div>
 </section>
@@ -80,7 +84,7 @@
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-6 mb-4 mb-lg-0">
-                <img src="{{ url_for('static', filename='images/benefits-image.png') }}" alt="Benefits" class="img-fluid rounded shadow">
+                <img src="{{ url_for('static', filename='images/benefits-image.jpg') }}" alt="Benefits" class="img-fluid rounded shadow">
             </div>
             <div class="col-lg-6">
                 <h2 class="fw-bold mb-4">Why Use PM Internship Recommender?</h2>
@@ -213,7 +217,7 @@
         <div class="row text-center">
             <div class="col-md-4 mb-4 mb-md-0">
                 <div class="stat-card bg-white rounded shadow-sm p-4">
-                    <h2 class="display-4 fw-bold text-primary">5000+</h2>
+                    <h2 class="display-4 fw-bold text-primary">1000+</h2>
                     <p class="text-muted mb-0">Internship Opportunities</p>
                 </div>
             </div>
@@ -375,4 +379,3 @@
     }
 </style>
 {% endblock %}
-<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

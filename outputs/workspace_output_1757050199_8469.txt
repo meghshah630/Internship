@@ -1,0 +1,2 @@
+Added 15 sample internships to the database
+Database initialized successfully!

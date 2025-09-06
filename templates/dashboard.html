@@ -177,7 +177,8 @@
                                                     <span class="badge bg-secondary">{{ application.status }}</span>
                                                 {% endif %}
                                             </td>
-                                            <td>{{ application.applied_date.split(' ')[0] }}</td>
+                                            <td>{{ application.applied_date.strftime('%Y-%m-%d') }}</td>
+
                                         </tr>
                                     {% endfor %}
                                 </tbody>
@@ -357,4 +358,3 @@
     });
 </script>
 {% endblock %}
-<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

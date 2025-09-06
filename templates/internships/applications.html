@@ -110,7 +110,8 @@
                                                 </a>
                                             </td>
                                             <td>{{ application.company }}</td>
-                                            <td>{{ application.applied_date.split(' ')[0] }}</td>
+                                            <td>{{ application.applied_date.strftime('%Y-%m-%d') }}</td>
+
                                             <td>
                                                 {% if application.status == 'Applied' %}
                                                     <span class="badge bg-info">Applied</span>

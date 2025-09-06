@@ -1,0 +1,35 @@
+[master (root-commit) 7510086] Initial commit: PM Internship Recommendation Engine
+ 33 files changed, 8077 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 README.md
+ create mode 100644 app.py
+ create mode 100644 models/application.py
+ create mode 100644 models/database.py
+ create mode 100644 models/internship.py
+ create mode 100644 models/user.py
+ create mode 100644 outputs/workspace_output_1757048707_9459.txt
+ create mode 100644 outputs/workspace_output_1757050038_8698.txt
+ create mode 100644 requirements.txt
+ create mode 100644 services/external_api.py
+ create mode 100644 services/recommendation_engine.py
+ create mode 100644 static/css/style.css
+ create mode 100644 static/js/main.js
+ create mode 100644 static/js/service-worker.js
+ create mode 100644 static/manifest.json
+ create mode 100644 templates/auth/forgot_password.html
+ create mode 100644 templates/auth/login.html
+ create mode 100644 templates/auth/register.html
+ create mode 100644 templates/base.html
+ create mode 100644 templates/dashboard.html
+ create mode 100644 templates/errors/404.html
+ create mode 100644 templates/errors/500.html
+ create mode 100644 templates/index.html
+ create mode 100644 templates/internships/applications.html
+ create mode 100644 templates/internships/apply.html
+ create mode 100644 templates/internships/detail.html
+ create mode 100644 templates/internships/list.html
+ create mode 100644 templates/internships/recommendations.html
+ create mode 100644 templates/offline.html
+ create mode 100644 templates/profile/profile.html
+ create mode 100644 todo.md
+ create mode 100644 utils/helpers.py

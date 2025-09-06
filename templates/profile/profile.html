@@ -363,16 +363,16 @@
         justify-content: center;
         margin: 0 auto;
     }
-    
+
     .skill-badge, .interest-badge {
         cursor: pointer;
         transition: all 0.2s ease;
     }
-    
+
     .skill-badge:hover, .interest-badge:hover {
         background-color: #e9ecef !important;
     }
-    
+
     .skill-badge.selected, .interest-badge.selected {
         background-color: #4285f4 !important;
         color: white !important;
@@ -380,7 +380,10 @@
 </style>
 {% endblock %}
 
+
 {% block extra_js %}
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         // Skill badges click handler
@@ -538,4 +541,3 @@
     });
 </script>
 {% endblock %}
-<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
